@@ -26,6 +26,8 @@ publishing it.
   European (CET/GMT), and US time zones (open to worldwide remote).
 - Open to remote engagements on a business-to-business contract basis, to
   full-time remote roles, and to relocation.
+- Uses AI-assisted development workflows alongside strong Angular fundamentals,
+  strict typing, and automated verification.
 - Employer-of-Record arrangements are deprioritized in published copy. Do not
   advertise EOR availability on the resume or portfolio.
 
@@ -88,21 +90,21 @@ Do not describe the ISFP role as remote or hybrid.
 
 #### Tagdeer (Taqdeer)
 - Saudi employee-benefits platform serving approximately 150,000 users daily.
-- Solo frontend developer: built the Angular frontend from scratch covering onboarding, dashboards, offers, reports dashboard, family members (NgRx), routing, reusable components, REST APIs, Google Maps location discovery, and responsive Arabic/English RTL/LTR delivery.
-- Upgraded Angular 17 → 20 with CI and code-quality standards gates.
+- Solo frontend developer: built the Angular frontend from scratch covering landing pages, onboarding, dashboards, offers, reports dashboard, family members (NgRx), routing, reusable components, REST/OpenAPI APIs, Google Maps location discovery, and responsive Arabic/English RTL/LTR delivery.
+- Upgraded Angular 17 → 20 with CI and code-quality standards gates, accessibility fixes, OpenTelemetry/SigNoz tracing, and Umami analytics.
 - Do not translate the daily-user figure into DAU, MAU, or traffic.
 
 #### Tahkeem
 - Complex Saudi arbitration workflow platform.
 - Solo frontend developer: designed and maintained NgRx stores, selectors, and effects across 5+ business modules supporting multi-step asynchronous workflows.
-- Integrated HyperPay payments (`ngx-hyperpay`) with callback verification resolver and payment retry.
-- Upgraded Angular 18 → 21 with Sass modules, Node 22, Playwright E2E setup, and SonarQube CI.
+- Integrated HyperPay payments (`ngx-hyperpay`) for membership fees and request creation with callback verification resolver and payment retry.
+- Upgraded Angular 18 → 21 with Sass modules, Node 22, strict TypeScript passes, Playwright E2E setup, SonarQube CI, OpenTelemetry/SigNoz tracing, and Umami analytics.
 
 #### Enterprise Angular Modernization, Performance & Quality Program (2026 Git-Verified)
 - Delivered across 12 Saudi enterprise/chamber web applications (967 authored commits across 166 tasks in 2026).
 - Executed **24 major Angular version upgrades across 6 existing production applications** (from Angular 14/17/18/21 up to Angular 20/21/22, plus a new Angular 22 API platform frontend scaffold).
-- Migrated legacy NgModule/Zone.js applications to Standalone Components, Signals, `inject()`, functional guards/interceptors, `OnPush`, and Zoneless Change Detection (removing `zone.js` and `moment.js` in favor of `date-fns`).
-- Reduced compressed initial bundle downloads:
+- Migrated legacy NgModule/Zone.js applications (including removing all 67 live NgModules on the Admin portal and converting 210+ standalone components across upgraded apps) to Standalone Components, Signals, `inject()`, functional guards/interceptors, `OnPush`, and Zoneless Change Detection (removing `zone.js`, `moment`, and `moment-hijri` in favor of `date-fns` and custom Hijri/Gregorian helpers).
+- Reduced compressed initial bundle downloads (via route lazy-loading for PDF/files portals, icon font subsetting, and dropping unused scripts/libraries):
   - Admin e-services portal: **1.91 MB → 265 KB** (86% reduction)
   - Users e-services portal: **1.01 MB → 210 KB** (79% reduction)
   - Business Incubator portal: **711 KB → 401 KB** (44% reduction)

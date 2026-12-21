@@ -1,5 +1,6 @@
 import { Download, Mail, MoveLeft } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
+import { portfolioData } from '@/data/portfolio'
 import { cn } from '@/utils/cn'
 
 type SiteHeaderProps = {
@@ -43,7 +44,7 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
             {navItems.map((item) => (
               <a
                 key={item.id}
-                aria-current={activeSection === item.id ? 'page' : undefined}
+                aria-current={activeSection === item.id ? 'location' : undefined}
                 className={cn(
                   'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
                   activeSection === item.id
@@ -70,7 +71,7 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
           <a
             aria-label="Email Mohamed Abouelnasr"
             className="grid size-9 place-items-center rounded-lg bg-[color:var(--text)] text-white transition-colors hover:bg-[color:var(--accent)]"
-            href="mailto:mmabouelnasr@gmail.com?subject=Senior%20Frontend%20Engineer%20Opportunity"
+            href={`mailto:${portfolioData.contact.email}?subject=Senior%20Frontend%20Engineer%20Opportunity`}
           >
             <Mail className="size-4" />
           </a>
@@ -86,7 +87,7 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
             {navItems.map((item) => (
               <a
                 key={item.id}
-                aria-current={activeSection === item.id ? 'page' : undefined}
+                aria-current={activeSection === item.id ? 'location' : undefined}
                 className={cn(
                   'shrink-0 rounded-md px-3 py-1 text-xs font-medium transition-colors',
                   activeSection === item.id

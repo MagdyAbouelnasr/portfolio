@@ -28,7 +28,7 @@
         width: 210mm;
         min-height: 297mm;
         margin: 0 auto;
-        padding: 8mm 13.5mm;
+        padding: 9mm 14mm;
       }
 
       h1,
@@ -46,17 +46,17 @@
       }
 
       .headline {
-        margin-top: 3px;
+        margin-top: 3.5px;
         font-size: 12.5px;
         font-weight: 700;
         color: var(--accent);
       }
 
       .contact {
-        margin-top: 5px;
+        margin-top: 5.5px;
         font-size: 10.8px;
         color: var(--muted);
-        line-height: 1.48;
+        line-height: 1.5;
       }
 
       .contact a {
@@ -65,11 +65,11 @@
       }
 
       .section {
-        margin-top: 7.5px;
+        margin-top: 8.5px;
       }
 
       .section-title {
-        margin-bottom: 4px;
+        margin-bottom: 4.5px;
         padding-bottom: 2px;
         border-bottom: 1px solid var(--line);
         font-size: 11px;
@@ -80,11 +80,11 @@
 
       .summary {
         font-size: 10.8px;
-        line-height: 1.38;
+        line-height: 1.4;
       }
 
       .job {
-        margin-top: 6.5px;
+        margin-top: 7.5px;
       }
 
       .job-header {
@@ -124,44 +124,48 @@
       }
 
       ul {
-        margin-top: 3px;
+        margin-top: 3.5px;
         padding-left: 16px;
       }
 
       li {
-        margin-top: 1.8px;
+        margin-top: 2px;
         font-size: 10.5px;
-        line-height: 1.33;
+        line-height: 1.36;
       }
 
       .skill-block p {
         margin-top: 2.5px;
         font-size: 10.3px;
-        line-height: 1.33;
+        line-height: 1.35;
       }
 
       .edu {
-        margin-top: 3.5px;
+        margin-top: 4px;
       }
 
       .edu p,
       .project p {
         margin-top: 2px;
         font-size: 10.6px;
-        line-height: 1.33;
+        line-height: 1.36;
       }
 
       .project {
-        margin-top: 3px;
+        margin-top: 3.5px;
       }
 
       .project a {
-        color: inherit;
+        color: var(--accent);
         text-decoration: none;
       }
 
       .muted {
         color: var(--muted);
+      }
+
+      .nowrap {
+        white-space: nowrap;
       }
 
       @page {
@@ -179,7 +183,7 @@
       <p class="contact">
         <a href="mailto:mmabouelnasr@gmail.com">mmabouelnasr@gmail.com</a>
         &nbsp;|&nbsp; +20 100 421 5967 &nbsp;|&nbsp;
-        <a href="https://www.linkedin.com/in/mohamed-abouelnasr/">linkedin.com/in/mohamed-abouelnasr/</a>
+        <a href="https://www.linkedin.com/in/mohamed-abouelnasr/">linkedin.com/in/mohamed-abouelnasr</a>
         <br />
         <a href="https://github.com/MagdyAbouelnasr">github.com/MagdyAbouelnasr</a>
         &nbsp;|&nbsp;
@@ -192,12 +196,13 @@
         <p class="summary">
           Senior Frontend Engineer with 4+ years of production experience architecting and modernizing enterprise
           Angular and TypeScript applications for teams in Saudi Arabia, Switzerland, and Egypt. Solo frontend
-          developer for Tagdeer (~150,000 users daily) and Tahkeem (5+ NgRx workflow modules + HyperPay), and led
-          24 major Angular version upgrades across 6 production applications (up to Angular 22, Standalone,
-          Signals, and Zoneless), cutting compressed initial bundles by up to 86% (1.91 MB to 265 KB). Experienced
-          in bilingual Arabic/English RTL/LTR portals, WCAG AA accessibility, Vitest, Playwright, OpenAPI typed
-          clients, and OpenTelemetry observability. Currently delivering remotely to a Saudi team; available for
-          worldwide remote (contract/full-time) or relocation roles across Gulf, European, and US time zones.
+          developer for Tagdeer (~150,000 users daily) and Tahkeem (5+ NgRx workflow modules + HyperPay), and
+          executed 24 major Angular version upgrades across 6 production applications (up to Angular 22,
+          Standalone, Signals, and Zoneless), cutting compressed initial bundles by up to 86% (1.91 MB to 265 KB).
+          Experienced in bilingual Arabic/English RTL/LTR portals, WCAG AA accessibility, Vitest, Playwright,
+          OpenAPI typed clients, and OpenTelemetry observability. Currently delivering remotely to a Saudi team;
+          available for worldwide remote (contract/full-time) or relocation roles across Gulf, European, and US
+          time zones.
         </p>
       </section>
 
@@ -242,9 +247,9 @@
           <ul>
             <li><strong>Solo frontend developer for Tagdeer (~150,000 users daily):</strong> built the Angular frontend from scratch (onboarding, dashboards, offers, reports, family members NgRx store, Google Maps discovery, bilingual Arabic/English RTL/LTR) and upgraded Angular 17 &rarr; 20.</li>
             <li><strong>Solo frontend developer for Tahkeem:</strong> designed NgRx stores, selectors, and effects across 5+ arbitration workflow modules, integrated HyperPay payments with callback verification and retry, and upgraded Angular 18 &rarr; 21.</li>
-            <li><strong>Enterprise Angular modernization:</strong> executed 24 major Angular upgrades across 6 production applications (from Angular 14/17/18 up to Angular 22 &amp; TypeScript 6), migrating legacy NgModule/Zone.js codebases to Standalone Components, Signals, inject(), OnPush, Zoneless, and <span style="white-space:nowrap">date-fns</span>.</li>
-            <li><strong>Performance &amp; bilingual accessibility:</strong> cut compressed initial bundle sizes on enterprise chamber portals from 1.91 MB &rarr; 265 KB (86%) and 1.01 MB &rarr; 210 KB (79%), delivered live Arabic/English RTL/LTR switching (2,160+ keys/portal), and drove WCAG AA axe compliance (34/34 passing).</li>
-            <li><strong>Testing, typing &amp; observability:</strong> migrated unit tests from Karma to Vitest (724 &amp; 702+ passing tests; up to 69.9% coverage), built Playwright E2E/visual suites (142 &amp; 108 checks), generated OpenAPI DTOs (reducing <code>any</code> 1,267 &rarr; 131), remediated SonarQube/security findings, and added OpenTelemetry/SigNoz tracing across 8 applications.</li>
+            <li><strong>Enterprise Angular modernization:</strong> executed 24 major Angular upgrades across 6 production applications (Angular 14/17/18 to 20/21/22 &amp; TypeScript 6), migrating NgModule/Zone.js codebases to Standalone, Signals, inject(), OnPush, Zoneless, and <span class="nowrap">date-fns</span>.</li>
+            <li><strong>Performance &amp; bilingual accessibility:</strong> cut compressed initial bundles on enterprise chamber portals from 1.91 MB &rarr; 265 KB (86%) and 1.01 MB &rarr; 210 KB (79%), delivered live Arabic/English RTL/LTR (2,160+ keys/portal), and passed 34/34 WCAG AA axe checks.</li>
+            <li><strong>Testing, typing &amp; observability:</strong> migrated unit tests from Karma to Vitest (724 &amp; 702+ passing; up to 69.9% coverage), built Playwright E2E/visual suites (142 &amp; 108 checks), generated OpenAPI DTOs (reducing any 1,267 &rarr; 131), fixed SonarQube findings, and added OpenTelemetry/SigNoz tracing across 8 apps.</li>
           </ul>
         </div>
 
@@ -254,12 +259,12 @@
             <div class="job-period">Aug 2023 &ndash; Apr 2024</div>
           </div>
           <div class="job-title">
-            <strong>Full-Stack Software Engineer &mdash; Frontend Focus</strong>
-            <span class="job-context">&mdash; Hybrid | Swiss agency building web and mobile products for startups and enterprises</span>
+            <strong>Full-Stack Software Engineer (Frontend Focus)</strong>
+            <span class="job-context">&mdash; Hybrid | Swiss web &amp; mobile agency for startups and enterprises</span>
           </div>
           <ul>
             <li>Shipped responsive Angular flows and reusable UI components across multiple concurrent Swiss client products in Agile sprints.</li>
-            <li>Implemented RxJS-driven data flows and REST API integrations with complete loading, empty, and error states for stable production user journeys.</li>
+            <li>Built RxJS-driven data flows and REST API integrations with complete loading, empty, and error states for stable production flows.</li>
             <li>Root-caused and resolved complex RxJS race conditions that were causing intermittent data loss in production.</li>
           </ul>
         </div>
@@ -274,7 +279,7 @@
             <span class="job-context">&mdash; On-site | Transport automation and business process management for Egyptian ports</span>
           </div>
           <ul>
-            <li>Delivered production Angular workflow screens and reusable frontend components for a government port-digitalization programme.</li>
+            <li>Delivered production Angular workflow screens and reusable frontend components for a government port-digitalization program.</li>
             <li>Integrated frontend workflows with backend services and supported validation and test execution for critical flows in system test environments ahead of releases.</li>
           </ul>
         </div>
@@ -285,11 +290,12 @@
         <div class="project">
           <p>
             <strong>ngx-hyperpay &mdash; Angular Payment Integration Library</strong> &nbsp;|&nbsp;
-            <a href="https://github.com/MagdyAbouelnasr/ngx-hyperpay">GitHub</a> &middot;
+            <a href="https://github.com/MagdyAbouelnasr/ngx-hyperpay">github.com/MagdyAbouelnasr/ngx-hyperpay</a>
+            &nbsp;&middot;&nbsp;
             <a href="https://www.npmjs.com/package/ngx-hyperpay">npm</a>
           </p>
           <ul>
-            <li>Published and maintain a standalone, zoneless-compatible Angular (v21/v22) npm library wrapping HyperPay COPYandPAY with typed inputs, callback handling for resource paths and payment IDs, PCI DSS 4.0 script integrity, CSP_NONCE, GitHub Actions CI, semantic-release, and npm provenance.</li>
+            <li>Author and maintain a standalone, zoneless-compatible Angular (v21/v22) npm library wrapping HyperPay COPYandPAY with typed inputs, resourcePath/payment ID callbacks, PCI DSS 4.0 integrity, CSP_NONCE, GitHub Actions CI, and semantic-release.</li>
           </ul>
         </div>
       </section>

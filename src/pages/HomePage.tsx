@@ -14,7 +14,7 @@ export function HomePage() {
 
   useEffect(() => {
     if (location.hash) {
-      const target = document.querySelector(location.hash)
+      const target = document.getElementById(location.hash.slice(1))
       if (target) {
         requestAnimationFrame(() => {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' })

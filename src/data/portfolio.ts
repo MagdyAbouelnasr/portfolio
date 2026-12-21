@@ -113,7 +113,7 @@ export const portfolioData: PortfolioData = {
     valueStatement:
       'I build and modernize production Angular systems — from greenfield bilingual platforms serving ~150,000 daily users to multi-version enterprise Angular 14 → 22 upgrades.',
     summary:
-      '4+ years delivering frontend architecture for teams in Saudi Arabia, Switzerland, and Egypt. Solo frontend owner on Tagdeer and Tahkeem, and led 24 major Angular upgrades across 6 production applications with up to 86% bundle reductions.',
+      '4+ years delivering frontend architecture for teams in Saudi Arabia, Switzerland, and Egypt. Solo frontend owner on Tagdeer and Tahkeem, and executed 24 major Angular upgrades across 6 production applications with up to 86% bundle reductions.',
     deskImage: withBase('/desk-setup-3d.jpg'),
     signals: [
       {
@@ -260,7 +260,7 @@ export const portfolioData: PortfolioData = {
         'Solo frontend developer for Tahkeem: designed NgRx stores, selectors, and effects across 5+ arbitration workflow modules, integrated HyperPay payments with callback verification and retry, and upgraded Angular 18 → 21.',
         'Executed 24 major Angular version upgrades across 6 production applications (Angular 14/17/18 → 20/21/22 & TypeScript 6), migrating legacy NgModule/Zone.js codebases to Standalone Components, Signals, inject(), OnPush, Zoneless, and date-fns.',
         'Cut compressed initial bundle downloads on enterprise chamber portals from 1.91 MB → 265 KB (86%), 1.01 MB → 210 KB (79%), and 711 KB → 401 KB (44%); built live Arabic/English RTL/LTR switching (2,160+ keys/portal) and achieved 34/34 passing WCAG AA axe checks.',
-        'Migrated unit tests from Karma to Vitest (724 & 702+ passing tests; up to 69.9% coverage), built Playwright E2E/visual suites (142 & 108 checks), generated OpenAPI DTOs (reducing `any` 1,267 → 131), remediated SonarQube findings, and integrated OpenTelemetry/SigNoz tracing across 8 applications.',
+        'Migrated unit tests from Karma to Vitest (724 & 702+ passing tests; up to 69.9% coverage), built Playwright E2E/visual suites (142 & 108 checks), generated OpenAPI DTOs (reducing any from 1,267 to 131), remediated SonarQube findings, and integrated OpenTelemetry/SigNoz tracing across 8 applications.',
       ],
     },
     {
@@ -286,7 +286,7 @@ export const portfolioData: PortfolioData = {
       context:
         'Transport automation and business process management for Egyptian ports.',
       highlights: [
-        'Delivered production Angular workflow screens and reusable frontend components for a government port-digitalization programme.',
+        'Delivered production Angular workflow screens and reusable frontend components for a government port-digitalization program.',
         'Integrated frontend workflows with backend services and supported validation and test execution for critical flows in system test environments ahead of releases.',
       ],
     },
@@ -296,41 +296,41 @@ export const portfolioData: PortfolioData = {
       slug: 'angular-modernization',
       name: 'Enterprise Angular 14 → 22 Modernization Program',
       status: 'Production · 6 Enterprise Apps',
-      role: 'Lead Modernization Frontend Engineer',
+      role: 'Frontend Engineer',
       summary:
         'Executed 24 major Angular version upgrades across 6 production Saudi enterprise portals (up to Angular 22 & TypeScript 6), cutting compressed initial bundles by up to 86% while adding Vitest, Playwright, live bilingual i18n, and WCAG AA compliance.',
       contribution:
         'Migrated legacy NgModule/Zone.js/Karma/Moment codebases to Standalone Components, Signals, inject(), OnPush, Zoneless, Vitest, Playwright, ESLint 10, OpenAPI DTOs, and OpenTelemetry tracing.',
       outcome:
-        'Reduced compressed first downloads from 1.91 MB → 265 KB and 1.01 MB → 210 KB, passed 700+ Vitest unit tests & 140+ Playwright checks per portal, and brought axe WCAG AA checks from 32/34 failing to 34/34 passing.',
+        'Reduced compressed first downloads from 1.91 MB → 265 KB and 1.01 MB → 210 KB, reached 724 & 702+ passing Vitest unit tests and 142 & 108 Playwright checks across the two main portals, and brought axe WCAG AA checks from 32/34 failing to 34/34 passing.',
       proofNote: '24 major Angular upgrades · 86% bundle cut',
       visualNote: 'Metrics verified from 2026 production Git history — proprietary portal UI omitted under NDA.',
       stack: ['Angular 14 → 22', 'Signals', 'Zoneless', 'Vitest', 'Playwright', 'WCAG AA', 'OpenTelemetry'],
       caseStudyIntro:
         'Upgrading six live enterprise Angular applications across 24 major versions without breaking business workflows required staged migrations, automated safety nets, and measurable performance and quality gates.',
       challenge:
-        'Legacy chamber and enterprise portals ran on Angular 14–18 with NgModules, zone.js, Moment.js, Karma, loose `any` typing, large initial bundles (up to 1.91 MB compressed), and no E2E or accessibility gates.',
+        'Legacy chamber and enterprise portals ran on Angular 14–18 with NgModules, zone.js, Moment.js, Karma, loose any typing, large initial bundles (up to 1.91 MB compressed), and no E2E or accessibility gates.',
       context:
         'Executed across 6 production applications (plus a new Angular 22 API platform scaffold) while continuing feature delivery, security remediation, and observability rollouts across 12 total applications in 2026.',
       built: [
-        'Staged Angular 14 → 20/21/22 upgrades: removed 67+ NgModules per app, migrated to Standalone, Signals, input()/output(), inject(), functional guards/interceptors, OnPush, and Zoneless (dropping zone.js).',
+        'Staged Angular 14 → 20/21/22 upgrades: removed all 67 live NgModules on the Admin portal, converted 210+ standalone components across upgraded apps, and migrated to Signals, input()/output(), inject(), functional guards/interceptors, OnPush, and Zoneless (dropping zone.js).',
         'Performance engineering: lazy-loaded heavy PDF/portal routes, subsetted icon fonts, replaced Moment.js with date-fns, and cut compressed first downloads (1.91 MB → 265 KB, 1.01 MB → 210 KB, 711 KB → 401 KB).',
-        'Quality & bilingual safety net: Karma → Vitest (724 & 702+ passing tests), Playwright E2E/visual suites (142 & 108 checks), live Arabic/English switching (2,160+ keys/portal), 34/34 WCAG AA axe checks, OpenAPI DTOs (`any` 1,267 → 131), and OpenTelemetry/SigNoz tracing across 8 apps.',
+        'Quality & bilingual safety net: Karma → Vitest (724 & 702+ passing tests across the two main portals), Playwright E2E/visual suites (142 & 108 checks), live Arabic/English switching (2,167 & 2,169 keys), 34/34 WCAG AA axe checks, OpenAPI DTOs (any 1,267 → 131), and OpenTelemetry/SigNoz tracing across 8 apps.',
       ],
       decisions: [
         'Upgraded one major version at a time with dedicated verification gates and Playwright visual baselines before refactoring architecture.',
-        'Replaced `moment` and `moment-hijri` with `date-fns` and custom linked Hijri/Gregorian helpers to eliminate bundle weight and date-parsing bugs.',
+        'Replaced moment and moment-hijri with date-fns and custom linked Hijri/Gregorian helpers to eliminate bundle weight and date-parsing bugs.',
         'Moved template state to Signals and OnPush incrementally feature-by-feature before removing zone.js so production behavior stayed predictable.',
       ],
       constraints: [
-        'Production Saudi enterprise portals could not afford regressions across hundreds of forms, reports, Hijri date workflows, and role-based permissions.',
+        'Production Saudi enterprise portals could not afford regressions across complex forms, reports, Hijri date workflows, and role-based permissions.',
         'Upgrades had to run alongside live feature requests, SonarQube security remediation, and CI/Docker hardening.',
         'Bilingual Arabic/English parity had to hold across 2,160+ keys per portal without requiring page reloads.',
       ],
       impact: [
         'Completed 24 major Angular upgrades across 6 existing production applications plus a new Angular 22 frontend scaffold.',
         'Cut compressed initial downloads by 86% (1.91 MB → 265 KB), 79% (1.01 MB → 210 KB), and 44% (711 KB → 401 KB).',
-        'Established 700+ Vitest unit tests (up to 69.9% coverage), 140+ Playwright E2E/visual checks, 34/34 passing WCAG AA axe checks, and OpenTelemetry tracing across 8 apps.',
+        'Established 724 & 702+ passing Vitest unit tests (up to 69.9% coverage), 142 & 108 Playwright E2E/visual checks, 34/34 passing WCAG AA axe checks, and OpenTelemetry tracing across 8 apps.',
       ],
       visualLayers: [
         {
@@ -387,7 +387,7 @@ export const portfolioData: PortfolioData = {
       built: [
         'Greenfield Angular frontend covering landing pages, onboarding, dashboards, offers, reports dashboard, and family members management (NgRx store + UI).',
         'Google Maps location browsing connected to REST search endpoints, responsive filters, and asynchronous loading states with Arabic/English RTL/LTR parity.',
-        'Angular 17 → 20 upgrade across 497 files with code-quality gates, accessibility fixes, OpenTelemetry/SigNoz tracing, and Umami analytics.',
+        'Angular 17 → 20 upgrade with CI code-quality gates, accessibility fixes, OpenTelemetry/SigNoz tracing, and Umami analytics.',
       ],
       decisions: [
         'Structured shared interface patterns around reusable components, typed OpenAPI clients, and predictable routing.',
@@ -464,7 +464,7 @@ export const portfolioData: PortfolioData = {
       decisions: [
         'Adopted explicit NgRx architecture so ownership of cross-module state transitions stayed centralized and auditable.',
         'Verified HyperPay payment callbacks in a route resolver against backend status before rendering completion views.',
-        'Extracted the reusable HyperPay Angular integration into the open-source `ngx-hyperpay` npm library.',
+        'Extracted the reusable HyperPay Angular integration into the open-source ngx-hyperpay npm library.',
       ],
       constraints: [
         'Complexity came from workflow breadth across 5+ interconnected modules with multi-step approvals and status transitions.',

@@ -6,21 +6,19 @@ import { useActiveSection } from '@/hooks/useActiveSection'
 import { navigationItems, portfolioData } from '@/data/portfolio'
 
 const sectionIds = navigationItems.map((item) => item.id)
+const emptySections: string[] = []
 
 export function RootLayout() {
   const location = useLocation()
-  const activeSection = useActiveSection(location.pathname === '/' ? sectionIds : [])
-  const isProjectPage = location.pathname.startsWith('/projects/')
-  const skipHref = isProjectPage ? '#case-study-content' : '#work'
-  const skipLabel = isProjectPage ? 'Skip to case study' : 'Skip to selected work'
+  const activeSection = useActiveSection(location.pathname === '/' ? sectionIds : emptySections)
 
   return (
     <div className="min-h-screen bg-[color:var(--bg)] text-[color:var(--text)]">
       <a
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-[color:var(--text)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
-        href={skipHref}
+        href="#main-content"
       >
-        {skipLabel}
+        Skip to main content
       </a>
       <ScrollToTop />
       <SiteHeader
@@ -28,7 +26,7 @@ export function RootLayout() {
         navItems={navigationItems}
         resumeUrl={portfolioData.resume.downloadHref}
       />
-      <main>
+      <main id="main-content">
         <Outlet />
       </main>
       <Footer />

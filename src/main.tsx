@@ -6,8 +6,6 @@ import '@/index.css'
 import '@fontsource/space-grotesk/400.css'
 import '@fontsource/space-grotesk/500.css'
 import '@fontsource/space-grotesk/700.css'
-import '@fontsource/newsreader/400.css'
-import '@fontsource/newsreader/500-italic.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

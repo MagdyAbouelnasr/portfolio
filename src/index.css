@@ -10,7 +10,7 @@
   --border-strong: #cdc7ba;
   --text: #141518;
   --text-muted: #4b5260;
-  --text-dim: #6b7280;
+  --text-dim: #555d6b;
   --accent: #0f766e;
   --accent-hover: #0b5e58;
   --accent-soft: #e6f4f2;
@@ -20,7 +20,6 @@
 
 @theme {
   --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-serif: "Newsreader", Georgia, serif;
 }
 
 @layer base {

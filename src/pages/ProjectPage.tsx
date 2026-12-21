@@ -100,17 +100,17 @@ export function ProjectPage() {
 
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
           <article className="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
+            <h2 className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
               Challenge
-            </p>
+            </h2>
             <p className="mt-3 text-sm leading-7 text-[color:var(--text-muted)] sm:text-base">
               {project.challenge}
             </p>
           </article>
           <article className="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
+            <h2 className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
               Context
-            </p>
+            </h2>
             <p className="mt-3 text-sm leading-7 text-[color:var(--text-muted)] sm:text-base">
               {project.context}
             </p>
@@ -119,9 +119,9 @@ export function ProjectPage() {
 
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
           <article className="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
+            <h2 className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
               What I built
-            </p>
+            </h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-[color:var(--text)]">
               {project.built.map((item) => (
                 <li className="flex gap-2.5" key={item}>
@@ -133,9 +133,9 @@ export function ProjectPage() {
           </article>
 
           <article className="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
+            <h2 className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
               Technical decisions
-            </p>
+            </h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-[color:var(--text)]">
               {project.decisions.map((item) => (
                 <li className="flex gap-2.5" key={item}>
@@ -149,9 +149,9 @@ export function ProjectPage() {
 
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
           <article className="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
+            <h2 className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
               Constraints
-            </p>
+            </h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-[color:var(--text-muted)]">
               {project.constraints.map((item) => (
                 <li className="flex gap-2.5" key={item}>
@@ -163,9 +163,9 @@ export function ProjectPage() {
           </article>
 
           <article className="rounded-xl border border-[color:var(--accent)]/25 bg-[color:var(--accent-soft)]/55 p-6">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
+            <h2 className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
               Outcome
-            </p>
+            </h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-[color:var(--text)]">
               {project.impact.map((item) => (
                 <li className="flex gap-2.5" key={item}>
