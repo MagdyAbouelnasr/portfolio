@@ -13,7 +13,12 @@ export type PortfolioProject = {
   contribution: string
   outcome: string
   proofNote: string
+  visualNote: string
   stack: string[]
+  links?: {
+    github?: string
+    npm?: string
+  }
   caseStudyIntro: string
   challenge: string
   context: string
@@ -29,6 +34,7 @@ export type ExperienceEntry = {
   company: string
   period: string
   role: string
+  workMode: string
   context: string
   highlights: string[]
 }
@@ -37,6 +43,12 @@ export type CapabilityGroup = {
   title: string
   summary: string
   items: string[]
+}
+
+export type SetupItem = {
+  category: string
+  title: string
+  detail: string
 }
 
 function withBase(path: string) {
@@ -49,8 +61,10 @@ export type PortfolioData = {
     name: string
     role: string
     location: string
+    availability: string
     valueStatement: string
     summary: string
+    deskImage: string
     signals: Array<{ label: string; value: string }>
   }
   about: {
@@ -58,18 +72,18 @@ export type PortfolioData = {
     howIWork: string[]
     strengths: string[]
     productAreas: string[]
+    setup: SetupItem[]
   }
   capabilities: CapabilityGroup[]
   experience: ExperienceEntry[]
   projects: PortfolioProject[]
+  education: Array<{
+    degree: string
+    institution: string
+    detail: string
+  }>
   resume: {
     downloadHref: string
-    cards: Array<{
-      label: string
-      value: string
-      detail?: string
-      href?: string
-    }>
   }
   contact: {
     email: string
@@ -82,156 +96,189 @@ export type PortfolioData = {
 }
 
 export const navigationItems = [
-  { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
-  { id: 'capabilities', label: 'Expertise' },
+  { id: 'setup', label: 'About & Setup' },
   { id: 'experience', label: 'Experience' },
+  { id: 'capabilities', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ]
 
 export const portfolioData: PortfolioData = {
   hero: {
     name: 'Mohamed Abouelnasr',
-    role: 'Senior Frontend Engineer | Angular Specialist: NgRx & RxJS Architecture, Bilingual RTL/LTR Delivery',
+    role: 'Senior Frontend Engineer · Angular, TypeScript, NgRx & RxJS',
     location: 'Alexandria, Egypt · UTC+2',
+    availability: 'Open to remote roles · Full CET & Gulf (KSA/UAE) overlap',
     valueStatement:
-      'I build dependable Angular systems for complex workflows, bilingual products, and high-traffic user journeys.',
+      'I engineer production Angular applications for complex workflows, bilingual Arabic/English RTL/LTR products, and high-traffic platforms.',
     summary:
-      '4+ years delivering production frontend applications for teams in Switzerland, Saudi Arabia, and Egypt, with deep experience in reactive state, reusable UI architecture, REST integrations, and RTL/LTR delivery. Currently delivering remotely to a Saudi team, and available across European and Gulf time zones.',
+      '4+ years building enterprise frontend systems for teams in Saudi Arabia, Switzerland, and Egypt. Currently delivering remotely to a Saudi team and open to remote contract, full-time, or relocation opportunities.',
+    deskImage: withBase('/desk-setup-3d.jpg'),
     signals: [
       {
         label: 'Experience',
         value: '4+ years',
       },
       {
-        label: 'Specialization',
-        value: 'Angular, NgRx, RxJS',
+        label: 'Tagdeer scale',
+        value: '~150K daily users',
       },
       {
-        label: 'Engineering focus',
-        value: 'Frontend systems',
+        label: 'Tahkeem state',
+        value: '5+ NgRx modules',
       },
     ],
   },
   about: {
     summary:
-      'I’m a Senior Frontend Engineer with 4+ years building production Angular applications for teams in Switzerland, Saudi Arabia, and Egypt. My strongest work combines reusable architecture, dependable reactive state, bilingual product delivery, and careful integration with backend services.',
+      'I specialize in the parts of frontend engineering where structure matters: multi-module state, complex async workflows, bilingual RTL/LTR layouts, and maintainable component libraries.',
     howIWork: [
-      'Translate requirements into reusable components, scalable routing, and maintainable frontend structure.',
-      'Handle loading, error, and empty states as part of the shipped user journey.',
-      'Debug reactive flows and production issues in a structured way when behavior becomes complex.',
+      'Break complex requirements into typed Angular modules, reusable UI components, and predictable routing.',
+      'Treat loading, empty, and error states as first-class parts of every shipped user flow.',
+      'Debug reactive RxJS streams and production edge cases methodically rather than patching symptoms.',
+      'Keep teams consistent with automated linting, formatting, pre-commit checks, and focused testing.',
     ],
     strengths: [
-      'Angular delivery across portals, dashboards, onboarding flows, and workflow-heavy products.',
-      'State architecture using RxJS and NgRx for async, multi-step frontend flows.',
-      'Bilingual Arabic/English interfaces with RTL support and shared translation patterns.',
-      'Frontend delivery with REST API integration, production debugging, and consistent code-quality tooling.',
+      'Production Angular delivery across portals, dashboards, onboarding flows, and multi-step workflows.',
+      'State architecture with NgRx (stores, selectors, effects) and RxJS across interconnected modules.',
+      'Bilingual Arabic/English interfaces built with RTL/LTR parity from day one.',
+      'Clean REST API integration, Google Maps discovery flows, and published open-source library design.',
     ],
     productAreas: [
       'Saudi digital transformation',
-      'Swiss agency products',
-      'Egyptian port systems',
-      'Arbitration workflows',
       'Employee-benefits platforms',
-      'Admin dashboards',
-      'Onboarding flows',
-      'Location-based browsing',
+      'Arbitration workflows',
+      'Swiss agency products',
+      'Port digitalization',
+      'Payment gateway tooling',
+    ],
+    setup: [
+      {
+        category: 'Workstation',
+        title: 'Dual-display remote desk',
+        detail:
+          'MacBook Pro paired with an external display for side-by-side code, RTL/LTR browser verification, and responsive testing.',
+      },
+      {
+        category: 'Core Stack',
+        title: 'Angular · TypeScript · NgRx · RxJS',
+        detail:
+          'Standalone & zoneless Angular patterns, Reactive Forms, Angular Router, Angular Material, and PrimeNG.',
+      },
+      {
+        category: 'Testing & Quality',
+        title: 'Vitest · Playwright · ESLint · Husky',
+        detail:
+          'Unit and end-to-end verification alongside Prettier, pre-commit hooks, GitHub Actions CI, and semantic-release.',
+      },
+      {
+        category: 'Remote Rhythm',
+        title: 'Alexandria, Egypt (UTC+2)',
+        detail:
+          'Direct working-hour overlap with Riyadh (UTC+3), Dubai (UTC+4), and Zurich/CET — delivering remotely to a Saudi team since Apr 2024.',
+      },
     ],
   },
   capabilities: [
     {
-      title: 'Frontend engineering',
+      title: 'Angular & Frontend Core',
       summary:
-        'Production Angular delivery centered on typed interfaces, reusable components, routing, and maintainable application structure.',
+        'Typed, maintainable frontend architecture centered on reusable components, modern Angular patterns, and clean routing.',
       items: [
         'Angular',
+        'Standalone Components',
+        'Zoneless Change Detection',
         'TypeScript',
-        'JavaScript',
+        'JavaScript (ES6+)',
         'Reactive Forms',
         'Angular Router',
         'Angular Material',
         'PrimeNG',
-        'Reusable component systems',
+        'HTML5 / CSS3 / SCSS',
       ],
     },
     {
-      title: 'State and workflows',
+      title: 'State & Reactive Workflows',
       summary:
-        'Strongest where frontend reliability depends on good state design, reactive coordination, and predictable handling of async user flows.',
+        'Predictable state boundaries and async coordination for complex multi-step business applications.',
       items: [
-        'NgRx',
+        'NgRx (Stores, Selectors, Effects)',
         'RxJS',
-        'Stores, selectors, and effects',
-        'Multi-step workflows',
-        'Loading and error states',
-        'Frontend performance',
+        'Reusable Component Systems',
+        'Multi-Step Async Workflows',
+        'Loading & Error State Design',
+        'Frontend Performance',
       ],
     },
     {
-      title: 'Product UI and integration',
+      title: 'Bilingual UI & Integrations',
       summary:
-        'Responsive, bilingual user experiences connected to the services and location data that drive the product.',
+        'Responsive Arabic/English product interfaces integrated with REST services, maps, and regional payment gateways.',
       items: [
-        'Responsive design',
-        'Arabic / English localization',
-        'RTL / LTR interfaces',
+        'Arabic / English Localization (i18n)',
+        'RTL / LTR Interfaces',
+        'Responsive Design',
         'REST APIs',
         'Google Maps API',
-        'Location-based filtering',
-        '.NET API exposure',
+        'HyperPay COPYandPAY',
+        '.NET API Exposure',
       ],
     },
     {
-      title: 'Quality and delivery',
+      title: 'Testing, Quality & Delivery',
       summary:
-        'Practical standards and debugging habits that make production frontend work easier to maintain and review.',
+        'Automated checks, testing workflows, and release discipline that keep production codebases dependable.',
       items: [
-        'Production debugging',
-        'ESLint',
-        'Prettier',
-        'Husky',
-        'Git',
+        'Vitest',
+        'Playwright',
+        'Unit & E2E Testing',
+        'Production Debugging',
+        'ESLint / Prettier / Husky',
+        'GitHub Actions CI',
+        'semantic-release',
+        'Git / GitHub',
       ],
     },
   ],
   experience: [
     {
       company: 'INNOSOFT (previously Solutions by 42)',
-      period: 'Apr 2024 - Present',
-      role: 'Frontend Engineer | Remote · Saudi digital transformation and custom software delivery',
+      period: 'Apr 2024 – Present',
+      role: 'Frontend Engineer',
+      workMode: 'Remote · Saudi Arabia',
       context:
-        'Building Angular products in a small team with substantial frontend ownership across employee benefits and complex arbitration workflows.',
+        'Saudi digital transformation & custom software delivery — working in a small team with substantial frontend ownership.',
       highlights: [
-        'Built major parts of Tagdeer’s Angular frontend from scratch for a Saudi employee-benefits platform serving approximately 150,000 users daily.',
-        'Delivered onboarding, dashboards, offers, routing, reusable components, REST integrations, Google Maps discovery, and location-based filtering.',
-        'Implemented responsive Arabic/English interfaces with shared localization patterns and consistent RTL/LTR behavior.',
-        'Designed and maintained NgRx stores, selectors, and effects across 5+ Tahkeem business modules supporting complex asynchronous workflows.',
+        'Built major parts of Tagdeer’s Angular frontend from scratch for a Saudi employee-benefits platform serving approximately 150,000 users daily, covering onboarding, dashboards, offers, routing, and reusable components.',
+        'Designed and maintained NgRx stores, selectors, and effects across 5+ Tahkeem business modules supporting complex arbitration and multi-step asynchronous workflows.',
+        'Delivered responsive Arabic/English experiences using shared localization patterns and consistent RTL/LTR behavior.',
+        'Integrated REST APIs and Google Maps-based location discovery with responsive filters, loading states, and asynchronous user flows.',
         'Improved frontend standards and local quality checks using ESLint, Prettier, and Husky.',
       ],
     },
     {
       company: 'MODESO',
-      period: 'Aug 2023 - Apr 2024',
-      role: 'Full-Stack Software Engineer — Frontend Focus | Hybrid · Swiss software agency',
+      period: 'Aug 2023 – Apr 2024',
+      role: 'Full-Stack Software Engineer — Frontend Focus',
+      workMode: 'Hybrid · Swiss Agency',
       context:
-        'Worked in a fast-paced agency setting, turning requirements into responsive Angular user flows and solving production reliability issues across multiple client products.',
+        'Swiss agency building web and mobile products for startups and enterprises.',
       highlights: [
-        'Delivered responsive Angular flows and reusable UI components across multiple client products.',
-        'Implemented reactive data flows with RxJS to keep forms and screens consistent during async operations.',
-        'Integrated frontend features with REST APIs while covering loading, empty, and error states.',
-        'Diagnosed and resolved complex RxJS race conditions that caused intermittent data loss in production.',
+        'Shipped responsive Angular flows and reusable UI components across multiple concurrent client products.',
+        'Implemented RxJS-driven data flows and REST API integrations with complete loading, empty, and error states.',
+        'Root-caused and resolved complex RxJS race conditions that were causing intermittent data loss in production.',
       ],
     },
     {
       company: 'Integrated Solutions for Ports (ISFP)',
-      period: 'Jan 2023 - Jul 2023',
-      role: 'Front End Engineer | On-site · Transport automation and business process management',
+      period: 'Jan 2023 – Jul 2023',
+      role: 'Front End Engineer',
+      workMode: 'On-site · Alexandria, Egypt',
       context:
-        'Supported web application delivery inside a government digitalization programme, where release reliability and workflow accuracy mattered.',
+        'Transport automation and business process management for Egyptian ports.',
       highlights: [
-        'Translated requirements into production-ready workflow screens and reusable frontend components.',
-        'Integrated frontend workflows with backend services.',
-        'Supported validation and test execution for key flows ahead of releases in system test environments.',
+        'Delivered production Angular workflow screens and reusable frontend components for a government port-digitalization programme.',
+        'Integrated frontend workflows with backend services and supported validation and test execution for critical flows in system test environments ahead of releases.',
       ],
     },
   ],
@@ -239,7 +286,7 @@ export const portfolioData: PortfolioData = {
     {
       slug: 'commerce-platform',
       name: 'Tagdeer Employee Benefits Platform',
-      status: 'Production',
+      status: 'Production · Saudi Arabia',
       role: 'Frontend Engineer',
       summary:
         'Built major parts of a Saudi employee-benefits platform’s Angular frontend from scratch for approximately 150,000 users daily.',
@@ -247,59 +294,60 @@ export const portfolioData: PortfolioData = {
         'Delivered onboarding, dashboards, offers, reusable components, routing, REST integrations, and map-driven location discovery.',
       outcome:
         'Supported a high-traffic production platform with responsive Arabic/English experiences and consistent RTL/LTR behavior.',
-      proofNote: 'approximately 150,000 users daily',
-      stack: ['Angular', 'TypeScript', 'RxJS', 'REST APIs', 'Google Maps API', 'i18n'],
+      proofNote: '~150,000 daily users',
+      visualNote: 'System architecture view — proprietary client UI omitted under NDA.',
+      stack: ['Angular', 'TypeScript', 'RxJS', 'REST APIs', 'Google Maps API', 'i18n / RTL'],
       caseStudyIntro:
-        'A production Angular system where reusable structure, bilingual delivery, and location-based discovery support a large daily user base.',
+        'A production Angular system where reusable architecture, bilingual RTL/LTR delivery, and map-based discovery serve a large daily user base in Saudi Arabia.',
       challenge:
-        'Build substantial frontend functionality from scratch while keeping onboarding, dashboards, offers, and location-based discovery coherent in two languages.',
+        'Build substantial frontend functionality from scratch while keeping onboarding, dashboards, offers, and location-based discovery coherent in both Arabic and English.',
       context:
         'Delivered in a small team for a Saudi employee-benefits product serving approximately 150,000 users daily.',
       built: [
         'Landing pages, onboarding flows, dashboard surfaces, and offer experiences.',
-        'Reusable Angular components and routing across core product journeys.',
-        'Map browsing connected to backend search endpoints, filters, and loading states.',
+        'Reusable Angular components and scalable routing across core product journeys.',
+        'Google Maps location browsing connected to backend search endpoints, responsive filters, and async loading states.',
       ],
       decisions: [
-        'Structured shared interface patterns around reusable components and clear routing.',
-        'Handled RTL and LTR as a core product requirement, not a late-stage patch.',
-        'Connected map interactions, filters, and async search states so the browsing experience stayed responsive and legible.',
+        'Structured shared interface patterns around reusable components and predictable routing.',
+        'Treated Arabic/English localization and RTL/LTR layout parity as a core architectural requirement from the start.',
+        'Coordinated map interactions, filters, and asynchronous search states so browsing remained clear and responsive.',
       ],
       constraints: [
-        'Needed to serve Arabic and English audiences with consistent quality.',
-        'Had to coordinate dashboards, forms, and location-based browsing within one coherent frontend system.',
-        'Needed to integrate REST data, map interactions, responsive filters, and asynchronous loading states.',
+        'Needed to serve Arabic and English audiences with consistent visual and interaction quality.',
+        'Required coordinating dashboards, forms, and map-driven discovery inside one coherent Angular codebase.',
+        'Needed resilient handling of REST data, responsive filters, and asynchronous loading states.',
       ],
       impact: [
         'Built major production frontend functionality for a platform serving approximately 150,000 users daily.',
         'Delivered consistent Arabic/English and RTL/LTR behavior across responsive product journeys.',
-        'Connected filters and Google Maps interactions to REST-backed location discovery.',
+        'Connected responsive filters and Google Maps interactions to REST-backed location discovery.',
       ],
       visualLayers: [
         {
-          name: 'Acquisition layer',
+          name: 'Acquisition & Onboarding',
           tag: 'Entry',
-          items: ['Landing pages', 'Onboarding', 'Offer entry points'],
+          items: ['Landing pages', 'Onboarding flows', 'Offer entry points'],
         },
         {
-          name: 'Product layer',
-          tag: 'Flow',
-          items: ['Dashboards', 'Responsive filters', 'Async loading states'],
+          name: 'Core Product UI',
+          tag: 'Bilingual RTL/LTR',
+          items: ['Dashboards', 'Reusable components', 'Responsive filters & loading states'],
         },
         {
-          name: 'Signal layer',
-          tag: 'Maps',
-          items: ['Google Maps API', 'Search endpoints', 'Location browsing'],
+          name: 'Location & Data Layer',
+          tag: 'Integrations',
+          items: ['Google Maps API', 'REST search endpoints', 'Shared localization'],
         },
       ],
       snapshot: [
         {
-          label: 'Role',
+          label: 'Ownership',
           value: 'Built major parts of the Angular frontend from scratch as part of a small team.',
         },
         {
           label: 'Scope',
-          value: 'Onboarding, dashboards, maps, offers, reusable components, scalable routing.',
+          value: 'Onboarding, dashboards, offers, maps discovery, reusable components, and routing.',
         },
         {
           label: 'Production reach',
@@ -310,66 +358,67 @@ export const portfolioData: PortfolioData = {
     {
       slug: 'workflow-operations-platform',
       name: 'Tahkeem Arbitration Workflow Platform',
-      status: 'Production',
+      status: 'Production · Saudi Arabia',
       role: 'Frontend Engineer',
       summary:
         'Designed and maintained NgRx stores, selectors, and effects across 5+ business modules for a complex arbitration workflow product.',
       contribution:
         'Structured reactive state and asynchronous coordination across interconnected, multi-step business workflows.',
       outcome:
-        'Created predictable state boundaries for complex workflow behavior spanning more than five business modules.',
-      proofNote: 'NgRx architecture across 5+ modules',
+        'Created predictable state boundaries and clearer state ownership spanning more than five business modules.',
+      proofNote: '5+ NgRx modules',
+      visualNote: 'State architecture view — proprietary client UI omitted under NDA.',
       stack: ['Angular', 'NgRx', 'RxJS', 'TypeScript', 'REST APIs'],
       caseStudyIntro:
-        'A systems-level frontend challenge: coordinate workflow state across interconnected modules with multiple asynchronous and multi-step operations.',
+        'A systems-level frontend challenge: coordinate arbitration workflow state across interconnected modules with multiple asynchronous, multi-step operations.',
       challenge:
-        'Model a multi-module arbitration lifecycle with asynchronous actions while keeping state transitions understandable and maintainable.',
+        'Model a multi-module arbitration lifecycle with asynchronous actions while keeping state transitions clear, traceable, and maintainable.',
       context:
-        'Built for a complex arbitration product where business workflows span multiple frontend modules and asynchronous operations.',
+        'Built for a complex arbitration product where business workflows span 5+ frontend modules and asynchronous server operations.',
       built: [
-        'NgRx stores, selectors, and effects for a complex arbitration lifecycle.',
-        'Frontend delivery patterns across 5+ modules with multiple async operations.',
-        'Workflow handling designed to keep state predictable during user actions and server responses.',
+        'Dedicated NgRx stores, memoized selectors, and asynchronous effects across 5+ business modules.',
+        'Consistent multi-step workflow patterns coordinating user actions and server responses.',
+        'Explicit state boundaries that kept cross-module transitions understandable and maintainable.',
       ],
       decisions: [
-        'Used explicit NgRx architecture to make ownership of state transitions clear.',
-        'Relied on selectors and effects to keep cross-module data flow predictable instead of scattering logic through components.',
-        'Kept asynchronous state transitions explicit so multi-step workflows remained easier to reason about.',
+        'Adopted explicit NgRx architecture so ownership of state transitions stayed centralized and auditable.',
+        'Used selectors and effects to keep cross-module data flow predictable instead of scattering logic inside components.',
+        'Modeled asynchronous workflow states explicitly so complex approval and arbitration steps stayed easy to reason about.',
       ],
       constraints: [
-        'Complexity came from workflow breadth across multiple modules, not from a single isolated screen.',
-        'Async operations increased the risk of race conditions and state inconsistency.',
-        'Needed the UI to remain dependable through status changes, approvals, and updates.',
+        'Complexity came from workflow breadth across multiple interconnected modules rather than a single screen.',
+        'Concurrent asynchronous actions increased the risk of race conditions and inconsistent UI state.',
+        'Required the interface to stay dependable through multi-step status changes and updates.',
       ],
       impact: [
-        'Delivered state architecture spanning 5+ business modules.',
-        'Supported complex asynchronous and multi-step arbitration workflows.',
-        'Created clearer state ownership through dedicated stores, selectors, and effects.',
+        'Delivered maintainable NgRx state architecture spanning 5+ business modules.',
+        'Supported complex asynchronous and multi-step arbitration workflows in production.',
+        'Established clearer state ownership through dedicated stores, selectors, and effects.',
       ],
       visualLayers: [
         {
-          name: 'Workflow layer',
-          tag: 'Work items',
-          items: ['Lifecycle states', 'Module coordination', 'Async actions'],
+          name: 'Workflow Modules (5+)',
+          tag: 'Domain',
+          items: ['Arbitration lifecycles', 'Multi-step flows', 'Cross-module coordination'],
         },
         {
-          name: 'State layer',
-          tag: 'NgRx',
-          items: ['Store design', 'Selectors', 'Effects'],
+          name: 'NgRx State Layer',
+          tag: 'Architecture',
+          items: ['Feature stores', 'Memoized selectors', 'Async effects'],
         },
         {
-          name: 'Reliability layer',
-          tag: 'Trust',
-          items: ['Async coordination', 'Predictable transitions', 'Explicit state ownership'],
+          name: 'Reliability Layer',
+          tag: 'Predictability',
+          items: ['Explicit transitions', 'Async coordination', 'Typed contracts'],
         },
       ],
       snapshot: [
         {
-          label: 'Role',
+          label: 'Ownership',
           value: 'Designed and maintained the NgRx state model supporting shipped workflow behavior.',
         },
         {
-          label: 'Core problem',
+          label: 'Core challenge',
           value: 'Managing complex arbitration workflow state across 5+ interconnected modules.',
         },
         {
@@ -381,110 +430,94 @@ export const portfolioData: PortfolioData = {
     {
       slug: 'ngx-hyperpay',
       name: 'ngx-hyperpay',
-      status: 'Open source',
-      role: 'Library Author',
+      status: 'Open Source · npm & GitHub',
+      role: 'Library Author & Maintainer',
       summary:
-        'Published and maintain an open-source Angular library for HyperPay COPYandPAY integration, available through npm and GitHub.',
+        'Published and maintain a standalone, zoneless-compatible Angular (v21/v22) library wrapping HyperPay COPYandPAY for GCC/MENA payment integrations.',
       contribution:
-        'Created a configurable Angular package with typed input configuration and callback handling for resource paths and payment IDs.',
+        'Engineered typed input configuration, payment callback handling, PCI DSS 4.0 script integrity & CSP_NONCE support, GitHub Actions CI, and automated semantic-release.',
       outcome:
-        'Turned a recurring integration need into an installable open-source package instead of a one-off implementation.',
-      proofNote: 'public repo — go ahead, check the code',
-      stack: ['Angular', 'TypeScript', 'npm', 'Open Source'],
+        'Turned a recurring regional payment integration need into an installable, well-documented npm package.',
+      proofNote: 'Public code on GitHub & npm',
+      visualNote: 'Public open-source package — inspect the source, tests, and CI workflows directly on GitHub.',
+      stack: ['Angular v21/v22', 'Standalone', 'Zoneless', 'TypeScript', 'GitHub Actions', 'npm'],
+      links: {
+        github: 'https://github.com/MagdyAbouelnasr/ngx-hyperpay',
+        npm: 'https://www.npmjs.com/package/ngx-hyperpay',
+      },
       caseStudyIntro:
-        'A different kind of proof than the rest of this page: public code you can actually go read, not just a case study I’ve written about.',
+        'Public, inspectable code: an open-source Angular library built to make HyperPay COPYandPAY integration clean, typed, and security-conscious for Angular teams.',
       challenge:
-        'Make HyperPay integration easier for Angular developers by turning repeated integration work into a configurable package.',
+        'Turn repetitive HyperPay checkout script integration into a clean, configurable Angular library while respecting modern standalone/zoneless Angular and strict payment security boundaries.',
       context:
-        'Public package documentation separates browser integration from sensitive checkout creation and payment verification on the backend.',
+        'HyperPay is widely used across Saudi Arabia and MENA. Package documentation enforces separating browser form rendering from sensitive checkout creation and payment verification on the backend.',
       built: [
-        'Published an Angular library for HyperPay payment gateway integration.',
-        'Designed typed input configuration and callback handling for integration data.',
-        'Maintained npm packaging, unit-test infrastructure, and automated semantic releases.',
+        'Standalone, zoneless-compatible Angular library supporting Angular 21 and 22 with typed inputs and callback outputs for resourcePath and payment IDs.',
+        'PCI DSS 4.0 script integrity and CSP_NONCE support with backend-first security documentation.',
+        'Automated GitHub Actions CI workflows across Angular versions, unit-test infrastructure, semantic-release, and npm provenance.',
       ],
       decisions: [
-        'Treated the integration as a product for developers, not just a hidden internal utility.',
-        'Used typed configuration to make the package safer and easier to adopt.',
-        'Published to npm so it could provide value beyond a single codebase.',
+        'Designed the library around developer ergonomics with strong TypeScript contracts rather than thin untyped wrappers.',
+        'Kept sensitive checkout creation and verification strictly on the backend and documented the contract clearly.',
+        'Automated multi-version CI verification and semantic releases so every published version is tested and reproducible.',
       ],
       constraints: [
-        'Needed to balance ease of adoption with the realities of payment gateway integration.',
-        'Open-source packaging required cleaner abstraction than product-specific code usually allows.',
-        'Resume source does not include adoption metrics, so the case study focuses on scope and intent rather than unsupported numbers.',
+        'Payment integrations require balancing clean Angular ergonomics with strict PCI DSS and Content Security Policy boundaries.',
+        'Maintaining compatibility across modern Angular releases (v21 and v22) required automated CI matrix validation.',
+        'Library APIs demand cleaner abstraction and documentation than internal application-only utilities.',
       ],
       impact: [
-        'Provided an installable integration path for Angular developers using HyperPay.',
-        'Extended frontend work beyond application UI into reusable ecosystem tooling.',
-        'Demonstrated product thinking applied to developer experience.',
+        'Provides an installable, typed Angular integration path for teams adopting HyperPay COPYandPAY.',
+        'Demonstrates reusable library design, modern standalone/zoneless Angular practices, and CI/release automation in public code.',
+        'Extends frontend craft beyond application screens into developer-facing tooling.',
       ],
       visualLayers: [
         {
-          name: 'Gateway layer',
-          tag: 'Payments',
-          items: ['COPYandPAY', 'Configuration', 'Callback handling'],
+          name: 'Payment Security & Gateway',
+          tag: 'HyperPay',
+          items: ['COPYandPAY widget', 'PCI DSS 4.0 integrity', 'CSP_NONCE & backend boundary'],
         },
         {
-          name: 'Package layer',
-          tag: 'DX',
-          items: ['npm distribution', 'Reusable setup', 'Open source'],
+          name: 'Angular Library API',
+          tag: 'v21 / v22',
+          items: ['Standalone component', 'Zoneless compatible', 'Typed inputs & callbacks'],
         },
         {
-          name: 'Community layer',
-          tag: 'Reach',
-          items: ['Angular teams', 'Public repository', 'Shared tooling'],
+          name: 'Release & Verification',
+          tag: 'CI / CD',
+          items: ['GitHub Actions CI', 'Unit-test suite', 'semantic-release & npm provenance'],
         },
       ],
       snapshot: [
         {
           label: 'Role',
-          value: 'Published and maintained the package as an open-source library author.',
+          value: 'Author and maintainer of the public GitHub repository and npm package.',
         },
         {
-          label: 'Shape of the work',
-          value: 'Library design, typed configuration, packaging, and npm availability.',
+          label: 'Compatibility',
+          value: 'Modern standalone & zoneless Angular (v21/v22) with PCI DSS 4.0 / CSP_NONCE support.',
         },
         {
-          label: 'Why it matters',
-          value: 'Shows reusable systems thinking beyond product-specific screens.',
+          label: 'Inspect live',
+          value: 'Full source, tests, and CI workflows available on GitHub and npm.',
         },
       ],
     },
   ],
+  education: [
+    {
+      degree: 'BSc Computer Science',
+      institution: 'University of Northampton',
+      detail: 'Class A with Honours',
+    },
+    {
+      degree: 'BSc Computer Science',
+      institution: 'Arab Academy for Science, Technology & Maritime Transport',
+      detail: 'GPA 3.54 / 4 (Honours)',
+    },
+  ],
   resume: {
     downloadHref: withBase('/mohamed-abouelnasr-resume.pdf'),
-    cards: [
-      {
-        label: 'Education',
-        value: 'BSc Computer Science',
-        detail: 'University of Northampton, Class A with Honours',
-      },
-      {
-        label: 'Education',
-        value: 'BSc Computer Science',
-        detail: 'Arab Academy for Science, Technology & Maritime Transport, GPA 3.54 / 4 (Honours)',
-      },
-      {
-        label: 'Selected open source',
-        value: 'ngx-hyperpay',
-        detail: 'Published Angular integration library available on npm and GitHub.',
-        href: 'https://github.com/MagdyAbouelnasr/ngx-hyperpay',
-      },
-      {
-        label: 'GitHub',
-        value: 'github.com/MagdyAbouelnasr',
-        href: 'https://github.com/MagdyAbouelnasr',
-      },
-      {
-        label: 'LinkedIn',
-        value: 'linkedin.com/in/mohamed-abouelnasr/',
-        href: 'https://www.linkedin.com/in/mohamed-abouelnasr/',
-      },
-      {
-        label: 'Portfolio',
-        value: 'mmabouelnasr-portifolio.vercel.app',
-        href: 'https://mmabouelnasr-portifolio.vercel.app/',
-      },
-    ],
   },
   contact: {
     email: 'mmabouelnasr@gmail.com',
@@ -492,13 +525,11 @@ export const portfolioData: PortfolioData = {
     linkedin: 'https://www.linkedin.com/in/mohamed-abouelnasr/',
     github: 'https://github.com/MagdyAbouelnasr',
     invitation:
-      'I am open to senior frontend and frontend software-engineering roles where Angular architecture, reactive state, and dependable product delivery matter. I have been delivering remotely to a Saudi team since April 2024, work comfortably across European and Gulf time zones, and am open to contract, full-time, or relocation arrangements.',
+      'Looking for a Senior Frontend Engineer who owns Angular architecture, reactive state, and bilingual delivery? I work remotely with full CET and Gulf (KSA/UAE) working-hour overlap and am open to contract, full-time remote, or relocation roles.',
     preferences: [
-      'Senior frontend roles with meaningful product complexity.',
-      'Products with complex workflows, bilingual interfaces, or high-traffic user journeys.',
-      'Projects that need clearer workflows, stronger state architecture, or more polished UX execution.',
-      'Teams that value systems thinking, clear collaboration, and dependable delivery.',
-      'Remote roles with European or Gulf teams, or relocation to the Gulf.',
+      'Senior Frontend / Angular Engineer roles with meaningful product complexity.',
+      'Remote teams across Saudi Arabia, UAE, and Europe — or relocation to the Gulf.',
+      'Products requiring NgRx/RxJS architecture, bilingual RTL/LTR interfaces, or high-traffic delivery.',
     ],
   },
 }

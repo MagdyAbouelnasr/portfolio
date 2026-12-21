@@ -3,38 +3,39 @@ import { portfolioData } from '@/data/portfolio'
 
 export function Footer() {
   return (
-    <footer className="relative z-10 border-t border-white/8 px-4 py-8 sm:px-6 lg:px-10">
-      <div className="mx-auto flex max-w-[1320px] flex-col gap-6 text-sm text-[color:var(--text-dim)] md:flex-row md:items-center md:justify-between">
+    <footer className="border-t border-[color:var(--border)] px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 text-sm text-[color:var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-medium tracking-[0.16em] text-white uppercase">Mohamed Abouelnasr</p>
-          <p className="mt-2 max-w-xl">
-            Angular and TypeScript depth for teams that value clear systems, thoughtful product work, and dependable delivery.
+          <p className="font-semibold text-[color:var(--text)]">Mohamed Abouelnasr</p>
+          <p className="mt-0.5 text-xs text-[color:var(--text-dim)]">
+            Senior Frontend Engineer · Angular, TypeScript, NgRx &amp; RxJS · Alexandria, Egypt (UTC+2)
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+
+        <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
           <a
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/10 px-4 py-2 transition hover:border-white/24 hover:text-white"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-[color:var(--text)]"
             href={`mailto:${portfolioData.contact.email}`}
           >
-            <Mail className="size-4" />
+            <Mail className="size-3.5" />
             Email
           </a>
           <a
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/10 px-4 py-2 transition hover:border-white/24 hover:text-white"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-[color:var(--text)]"
             href={portfolioData.contact.github}
             rel="noreferrer"
             target="_blank"
           >
-            <Github className="size-4" />
+            <Github className="size-3.5" />
             GitHub
           </a>
           <a
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/10 px-4 py-2 transition hover:border-white/24 hover:text-white"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-[color:var(--text)]"
             href={portfolioData.contact.linkedin}
             rel="noreferrer"
             target="_blank"
           >
-            <Linkedin className="size-4" />
+            <Linkedin className="size-3.5" />
             LinkedIn
           </a>
         </div>

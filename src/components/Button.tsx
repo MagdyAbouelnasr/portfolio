@@ -1,15 +1,15 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router-dom'
-import { ArrowRight, Download } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Download } from 'lucide-react'
 import { cn } from '@/utils/cn'
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost'
+type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'ghost'
 
 type CommonProps = {
   children: ReactNode
   variant?: ButtonVariant
   className?: string
-  icon?: 'arrow' | 'download'
+  icon?: 'arrow' | 'external' | 'download'
 }
 
 type AnchorButtonProps = CommonProps & AnchorHTMLAttributes<HTMLAnchorElement>
@@ -17,11 +17,15 @@ type RouterButtonProps = CommonProps & LinkProps
 
 function iconForType(icon?: CommonProps['icon']) {
   if (icon === 'download') {
-    return <Download className="size-4" />
+    return <Download className="size-4 shrink-0" />
+  }
+
+  if (icon === 'external') {
+    return <ArrowUpRight className="size-4 shrink-0" />
   }
 
   if (icon === 'arrow') {
-    return <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+    return <ArrowRight className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
   }
 
   return null
@@ -29,14 +33,16 @@ function iconForType(icon?: CommonProps['icon']) {
 
 function sharedClassName(variant: ButtonVariant, className?: string) {
   return cn(
-    'group inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium tracking-[0.18em] uppercase transition duration-300',
-    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--accent)]',
+    'group inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors duration-200',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--accent)]',
     variant === 'primary' &&
-      'bg-[linear-gradient(135deg,var(--accent),var(--accent-strong))] text-slate-950 shadow-[0_18px_55px_-30px_rgba(142,227,213,0.95)] hover:-translate-y-0.5 hover:shadow-[0_24px_65px_-28px_rgba(142,227,213,0.85)]',
+      'bg-[color:var(--text)] text-white hover:bg-[#262930]',
+    variant === 'accent' &&
+      'bg-[color:var(--accent)] text-white hover:bg-[color:var(--accent-hover)]',
     variant === 'secondary' &&
-      'border border-white/14 bg-white/5 text-white hover:border-white/30 hover:bg-white/8',
+      'border border-[color:var(--border-strong)] bg-[color:var(--surface)] text-[color:var(--text)] hover:border-[color:var(--text)] hover:bg-[color:var(--surface-muted)]/60',
     variant === 'ghost' &&
-      'text-[color:var(--text-muted)] hover:bg-white/[0.04] hover:text-white',
+      'text-[color:var(--text-muted)] hover:bg-[color:var(--surface-muted)] hover:text-[color:var(--text)]',
     className,
   )
 }

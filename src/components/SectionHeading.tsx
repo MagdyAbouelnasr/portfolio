@@ -1,31 +1,23 @@
 type SectionHeadingProps = {
   eyebrow: string
   title: string
-  description: string
+  description?: string
 }
 
 export function SectionHeading({ eyebrow, title, description }: SectionHeadingProps) {
   return (
-    <div className="max-w-3xl">
-      <p
-        data-reveal
-        className="mb-5 inline-flex items-center gap-3 text-xs font-medium tracking-[0.32em] text-[color:var(--accent)] uppercase"
-      >
-        <span className="h-px w-8 bg-current/60" />
+    <div className="max-w-2xl">
+      <p className="text-xs font-semibold tracking-[0.16em] text-[color:var(--accent)] uppercase">
         {eyebrow}
       </p>
-      <h2
-        data-reveal
-        className="text-3xl leading-tight font-semibold text-white sm:text-4xl lg:text-[3.25rem]"
-      >
+      <h2 className="mt-2 text-2xl leading-tight font-semibold tracking-tight text-[color:var(--text)] sm:text-3xl">
         {title}
       </h2>
-      <p
-        data-reveal
-        className="mt-5 max-w-2xl text-base leading-7 text-[color:var(--text-muted)] sm:text-lg"
-      >
-        {description}
-      </p>
+      {description ? (
+        <p className="mt-3 text-base leading-7 text-[color:var(--text-muted)]">
+          {description}
+        </p>
+      ) : null}
     </div>
   )
 }

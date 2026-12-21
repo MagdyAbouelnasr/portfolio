@@ -1,7 +1,5 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import { Footer } from '@/components/Footer'
-import { StarBackground } from '@/components/StarBackground'
-import { CursorGlow } from '@/components/CursorGlow'
 import { ScrollToTop } from '@/components/ScrollToTop'
 import { SiteHeader } from '@/components/SiteHeader'
 import { useActiveSection } from '@/hooks/useActiveSection'
@@ -17,11 +15,9 @@ export function RootLayout() {
   const skipLabel = isProjectPage ? 'Skip to case study' : 'Skip to selected work'
 
   return (
-    <div className="min-h-screen bg-[color:var(--bg)] text-white">
-      <StarBackground />
-      <CursorGlow />
+    <div className="min-h-screen bg-[color:var(--bg)] text-[color:var(--text)]">
       <a
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-slate-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-[color:var(--text)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
         href={skipHref}
       >
         {skipLabel}

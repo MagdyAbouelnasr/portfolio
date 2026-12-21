@@ -24,19 +24,17 @@ export function HomePage() {
   }, [location.hash])
 
   return (
-    <div className="relative isolate">
+    <div>
       <Seo
-        description="Mohamed Abouelnasr is a Senior Frontend Engineer with 4+ years delivering Angular, TypeScript, RxJS, and NgRx applications."
-        title="Mohamed Abouelnasr | Senior Frontend Engineer"
+        description="Mohamed Abouelnasr — Senior Frontend Engineer with 4+ years building Angular, TypeScript, NgRx, RxJS, and bilingual RTL/LTR applications. Available for remote roles across Gulf (KSA/UAE) and European time zones."
+        title="Mohamed Abouelnasr | Senior Frontend Engineer (Angular)"
       />
-      <div className="relative z-10">
-        <HeroSection data={portfolioData} />
-        <AboutSection data={portfolioData} />
-        <SelectedWorkSection projects={portfolioData.projects} />
-        <CapabilitySection groups={portfolioData.capabilities} />
-        <ExperienceSection experience={portfolioData.experience} />
-        <ContactSection data={portfolioData} />
-      </div>
+      <HeroSection data={portfolioData} />
+      <SelectedWorkSection projects={portfolioData.projects} />
+      <AboutSection data={portfolioData} />
+      <ExperienceSection education={portfolioData.education} experience={portfolioData.experience} />
+      <CapabilitySection groups={portfolioData.capabilities} />
+      <ContactSection data={portfolioData} />
     </div>
   )
 }

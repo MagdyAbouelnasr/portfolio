@@ -1,26 +1,21 @@
 import { CapabilityCluster } from '@/components/CapabilityCluster'
 import { SectionHeading } from '@/components/SectionHeading'
 import type { CapabilityGroup } from '@/data/portfolio'
-import { useSectionReveal } from '@/hooks/useSectionReveal'
-import { useRef } from 'react'
 
 type CapabilitySectionProps = {
   groups: CapabilityGroup[]
 }
 
 export function CapabilitySection({ groups }: CapabilitySectionProps) {
-  const ref = useRef<HTMLElement | null>(null)
-  useSectionReveal(ref)
-
   return (
-    <section className="px-4 py-16 sm:px-6 lg:px-10 lg:py-22" id="capabilities" ref={ref}>
-      <div className="mx-auto max-w-[1320px]">
+    <section className="border-b border-[color:var(--border)] px-4 py-14 sm:px-6 sm:py-18 lg:px-8" id="capabilities">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading
-          description="Demonstrated Angular depth across architecture, reactive workflows, bilingual product UI, integrations, and production delivery."
-          eyebrow="Expertise"
-          title="Frontend expertise grounded in shipped work."
+          description="Core frontend technologies, reactive architecture, localization, and testing tools used in shipped work."
+          eyebrow="Skills"
+          title="Focused stack, zero filler."
         />
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
           {groups.map((group) => (
             <CapabilityCluster
               items={group.items}

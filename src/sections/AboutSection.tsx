@@ -1,58 +1,67 @@
 import { SectionHeading } from '@/components/SectionHeading'
 import type { PortfolioData } from '@/data/portfolio'
-import { useSectionReveal } from '@/hooks/useSectionReveal'
-import { useRef } from 'react'
 
 type AboutSectionProps = {
   data: PortfolioData
 }
 
 export function AboutSection({ data }: AboutSectionProps) {
-  const ref = useRef<HTMLElement | null>(null)
-  useSectionReveal(ref)
-
   return (
-    <section className="px-4 py-16 sm:px-6 lg:px-10 lg:py-22" id="about" ref={ref}>
-      <div className="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-[0.88fr_1.12fr]">
+    <section className="border-b border-[color:var(--border)] px-4 py-14 sm:px-6 sm:py-18 lg:px-8" id="setup">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading
           description={data.about.summary}
-          eyebrow="About"
-          title="Frontend delivery for products that have real operational complexity."
+          eyebrow="About & Setup"
+          title="Who I am, how I work, and my daily setup."
         />
 
-        <div className="grid gap-5 md:grid-cols-2">
-          <article data-reveal className="rounded-[1.8rem] border border-white/10 bg-white/[0.03] p-6">
-            <p className="text-xs tracking-[0.22em] text-[color:var(--accent)] uppercase">How I work</p>
-            <ul className="mt-5 space-y-4 text-sm leading-7 text-white/84">
-              {data.about.howIWork.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-          <article data-reveal className="rounded-[1.8rem] border border-white/10 bg-white/[0.03] p-6">
-            <p className="text-xs tracking-[0.22em] text-[color:var(--accent)] uppercase">Strengths</p>
-            <ul className="mt-5 space-y-4 text-sm leading-7 text-white/84">
-              {data.about.strengths.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-          <article
-            data-reveal
-            className="rounded-[1.8rem] border border-white/10 bg-[linear-gradient(180deg,rgba(142,227,213,0.08),rgba(255,255,255,0.03))] p-6 md:col-span-2"
-          >
-            <p className="text-xs tracking-[0.22em] text-[color:var(--accent)] uppercase">Product footprint</p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {data.about.productAreas.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-xs tracking-[0.18em] text-white/84 uppercase"
-                >
-                  {item}
-                </span>
-              ))}
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {data.about.setup.map((item) => (
+              <article
+                className="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-5"
+                key={item.category}
+              >
+                <p className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
+                  {item.category}
+                </p>
+                <h3 className="mt-2 text-base font-semibold text-[color:var(--text)]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[color:var(--text-muted)]">{item.detail}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="flex flex-col justify-between gap-6 rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
+                Engineering approach
+              </p>
+              <ul className="mt-4 space-y-3 text-sm leading-6 text-[color:var(--text-muted)]">
+                {data.about.howIWork.map((item) => (
+                  <li className="flex gap-2.5" key={item}>
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[color:var(--accent)]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </article>
+
+            <div className="border-t border-[color:var(--border)] pt-5">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[color:var(--text-dim)] uppercase">
+                Domains delivered
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {data.about.productAreas.map((area) => (
+                  <span
+                    className="rounded-md bg-[color:var(--surface-muted)] px-2.5 py-1 text-xs font-medium text-[color:var(--text)]"
+                    key={area}
+                  >
+                    {area}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

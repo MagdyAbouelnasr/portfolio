@@ -75,11 +75,12 @@ Do not describe the ISFP role as remote or hybrid.
 
 ### Engineering Practices
 
+- Testing: Vitest (unit testing) and Playwright (end-to-end testing).
 - Introduced or improved frontend engineering standards using ESLint,
   Prettier, and Husky.
 - Do not claim quantified review, regression, coverage, CI/CD, or performance
   improvements without additional evidence.
-- Playwright, Jest, mentoring, and CI/CD improvements are not currently
+- Jest, mentoring, and quantified CI/CD improvements are not currently
   confirmed here as professional achievements and must not be added to
   experience bullets without verification.
 
@@ -152,12 +153,14 @@ Do not describe the ISFP role as remote or hybrid.
 
 - Public Angular library for HyperPay COPYandPAY integration.
 - Published on npm and maintained in a public GitHub repository.
-- Provides a configurable Angular integration with typed input configuration.
-- Handles payment callback values including `resourcePath` and `id`.
-- Documentation requires sensitive checkout creation and payment verification
-  to occur on the backend.
-- The public repository contains automated semantic-release configuration and
-  unit-test infrastructure.
+- Supports modern standalone and zoneless Angular (v21/v22) with typed input
+  configuration and callback handling for `resourcePath` and `id`.
+- Implements PCI DSS 4.0 script integrity and `CSP_NONCE` support, and
+  documents backend-first handling for sensitive checkout creation and payment
+  verification.
+- The public repository contains GitHub Actions CI workflows, automated
+  `semantic-release` configuration, npm provenance, and unit-test
+  infrastructure.
 - Do not claim adoption, download, user, revenue, or business-impact metrics.
 
 ### Portfolio
