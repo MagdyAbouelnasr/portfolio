@@ -26,7 +26,7 @@ export function HomePage() {
   return (
     <div>
       <Seo
-        description="Mohamed Abouelnasr — Senior Frontend Engineer with 4+ years building Angular, TypeScript, NgRx, RxJS, and bilingual RTL/LTR applications. Available for remote roles across Gulf (KSA/UAE) and European time zones."
+        description="Mohamed Abouelnasr — Senior Frontend Engineer with 4+ years building and modernizing Angular (v14–v22), TypeScript, Signals, Zoneless, NgRx, and bilingual RTL/LTR applications. Available for worldwide remote roles across Gulf, European, and US time zones."
         title="Mohamed Abouelnasr | Senior Frontend Engineer (Angular)"
       />
       <HeroSection data={portfolioData} />

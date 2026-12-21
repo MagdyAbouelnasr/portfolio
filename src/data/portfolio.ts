@@ -108,7 +108,7 @@ export const portfolioData: PortfolioData = {
     name: 'Mohamed Abouelnasr',
     role: 'Senior Frontend Engineer · Angular (v14–v22), Signals, Zoneless, NgRx & RxJS',
     location: 'Alexandria, Egypt · UTC+2',
-    availability: 'Open to remote roles · Full CET & Gulf (KSA/UAE) overlap',
+    availability: 'Open to worldwide remote · Gulf (KSA/UAE), Europe & US overlap',
     valueStatement:
       'I build and modernize production Angular systems — from greenfield bilingual platforms serving ~150,000 daily users to multi-version enterprise Angular 14 → 22 upgrades.',
     summary:
@@ -177,9 +177,9 @@ export const portfolioData: PortfolioData = {
       },
       {
         category: 'Remote Rhythm',
-        title: 'Alexandria, Egypt (UTC+2)',
+        title: 'Alexandria, Egypt (UTC+2) · Flexible Overlap',
         detail:
-          'Direct working-hour overlap with Riyadh (UTC+3), Dubai (UTC+4), and Zurich/CET — delivering remotely to a Saudi team since Apr 2024.',
+          'Comfortable working across Gulf (Riyadh/Dubai), European (CET/GMT), and US time-zone overlaps — delivering remotely since Apr 2024.',
       },
     ],
   },
@@ -602,10 +602,10 @@ export const portfolioData: PortfolioData = {
     linkedin: 'https://www.linkedin.com/in/mohamed-abouelnasr/',
     github: 'https://github.com/MagdyAbouelnasr',
     invitation:
-      'Looking for a Senior Frontend Engineer who owns Angular architecture, multi-version Angular upgrades, and bilingual delivery? I work remotely with full CET and Gulf (KSA/UAE) working-hour overlap and am open to contract, full-time remote, or relocation roles.',
+      'Looking for a Senior Frontend Engineer who owns Angular architecture, multi-version Angular upgrades, and bilingual delivery? I am available for worldwide remote roles (contract or full-time) with flexible Gulf (KSA/UAE), European, and US time-zone overlap, or relocation.',
     preferences: [
       'Senior Frontend / Angular Engineer roles with meaningful architecture or modernization scope.',
-      'Remote teams across Saudi Arabia, UAE, and Europe — or relocation to the Gulf.',
+      'Worldwide remote teams with Gulf (KSA/UAE), European, or US time-zone overlap — or relocation.',
       'Products requiring Angular 18–22 (Signals, Zoneless, NgRx/RxJS), bilingual RTL/LTR, or performance engineering.',
     ],
   },

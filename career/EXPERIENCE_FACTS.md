@@ -22,8 +22,8 @@ publishing it.
 ## Location and Availability
 
 - Based in Alexandria, Egypt.
-- Time zone UTC+2, which gives full overlap with the CET working day and
-  near-full overlap with Gulf (KSA/UAE) working hours.
+- Time zone UTC+2, with flexible working-hour overlap across Gulf (KSA/UAE),
+  European (CET/GMT), and US time zones (open to worldwide remote).
 - Open to remote engagements on a business-to-business contract basis, to
   full-time remote roles, and to relocation.
 - Employer-of-Record arrangements are deprioritized in published copy. Do not
