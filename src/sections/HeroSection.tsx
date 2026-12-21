@@ -73,11 +73,11 @@ export function HeroSection({ data }: HeroSectionProps) {
             </a>
           </div>
 
-          <dl className="mt-8 grid grid-cols-3 gap-3 border-t border-[color:var(--border)] pt-6 sm:gap-4">
+          <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-[color:var(--border)] pt-6 sm:grid-cols-4">
             {data.hero.signals.map((signal) => (
               <div className="min-w-0" key={signal.label}>
                 <dt className="text-[11px] font-medium text-[color:var(--text-dim)] sm:text-xs">{signal.label}</dt>
-                <dd className="mt-1 text-sm font-semibold tracking-tight text-[color:var(--text)] sm:text-xl">
+                <dd className="mt-1 text-sm font-semibold tracking-tight text-[color:var(--text)] sm:text-base">
                   {signal.value}
                 </dd>
               </div>

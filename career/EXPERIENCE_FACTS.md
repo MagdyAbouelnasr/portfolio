@@ -11,30 +11,30 @@ publishing it.
 ## Professional Positioning
 
 - Current positioning: Senior Frontend Engineer / Frontend Software Engineer.
-- Strongest demonstrated specialization: Angular, TypeScript, RxJS, and NgRx.
+- Strongest demonstrated specialization: Angular (up to v22), TypeScript (up to v6),
+  Standalone Components, Signals, Zoneless Change Detection, RxJS, NgRx,
+  bilingual Arabic/English RTL/LTR delivery, and enterprise Angular modernization.
 - Professional experience: 4+ years.
 - Professional markets and teams: Saudi Arabia, Switzerland, and Egypt.
 - Current experience does not support positioning as a senior full-stack,
-  backend, Java, Go, cloud architecture, DevOps, Kubernetes, or Web3 engineer.
+  backend, Java, Go, cloud architecture, Kubernetes, or Web3 engineer.
 
 ## Location and Availability
 
 - Based in Alexandria, Egypt.
 - Time zone UTC+2, which gives full overlap with the CET working day and
-  near-full overlap with Gulf working hours.
+  near-full overlap with Gulf (KSA/UAE) working hours.
 - Open to remote engagements on a business-to-business contract basis, to
   full-time remote roles, and to relocation.
-- Employer-of-Record arrangements are deprioritized in published copy.
-  EOR compensation is typically benchmarked to the local Egyptian market,
-  which anchors an offer below the target range. Do not advertise EOR
-  availability on the resume or portfolio.
+- Employer-of-Record arrangements are deprioritized in published copy. Do not
+  advertise EOR availability on the resume or portfolio.
 
 ### Verified work arrangements
 
 All three professional roles were performed while based in Egypt.
 
-- Innosoft (April 2024 to present): remote. This is verified ongoing remote
-  delivery to a Saudi organization.
+- Innosoft (April 2024 to present): remote. Verified ongoing remote delivery to
+  a Saudi organization.
 - Modeso (August 2023 to April 2024): hybrid, based in Egypt, delivering for a
   Swiss agency.
 - ISFP (January 2023 to July 2023): on-site in Egypt.
@@ -45,172 +45,118 @@ Do not describe the ISFP role as remote or hybrid.
 
 ## Demonstrated Skills
 
-### Frontend
+### Frontend & Modern Angular
 
-- Angular
-- TypeScript
-- JavaScript
-- RxJS
-- NgRx
-- HTML
-- CSS / SCSS
-- Reactive Forms
-- Angular Router
-- Angular Material
-- PrimeNG
-- Reusable component systems
-- Responsive frontend applications
-- Frontend architecture
-- Frontend performance, without a verified quantitative improvement claim
+- Angular (v14 through v22), TypeScript (including strict typing & TS 6), JavaScript (ES6+)
+- Standalone Components (`bootstrapApplication`, lazy route files), `inject()`, functional guards & HTTP interceptors
+- Angular Signals (`signal`, `input()`, `output()`, `viewChild()`, resource-based loading)
+- Zoneless Change Detection (`zone.js` removal) & `ChangeDetectionStrategy.OnPush`
+- Built-in Control Flow (`@if`, `@for`, `@switch`), `@angular/build` (esbuild / Vite)
+- RxJS & NgRx (Stores, Selectors, Effects)
+- Reactive Forms, Angular Router, Angular Material, PrimeNG, HTML5, CSS3, SCSS (`@use` modules)
+- Reusable component systems, responsive design, bundle & runtime performance optimization
 
-### Product and Integration Work
+### Product, Localization & Integration
 
-- REST API integration
-- Google Maps integration
-- Location-based discovery and filtering
-- Arabic/English localization
-- RTL/LTR interfaces
-- Complex asynchronous and multi-step business workflows
-- Production debugging
+- Arabic/English bilingual localization (i18n) with live language & RTL/LTR switching (2,160+ keys per portal)
+- WCAG AA accessibility engineering (keyboard operability, labels, contrast, automated `axe` checks)
+- REST APIs & OpenAPI/Swagger TypeScript DTO generation
+- Google Maps API & location-based discovery/filtering
+- HyperPay COPYandPAY payment integration (callbacks, retry, PCI DSS 4.0 integrity, `CSP_NONCE`)
+- Observability & Analytics: OpenTelemetry / SigNoz frontend tracing & logging (8 apps), Umami analytics (7 apps)
+- Complex asynchronous and multi-step business workflows, production debugging
 
-### Engineering Practices
+### Testing, Quality & Tooling
 
-- Testing: Vitest (unit testing) and Playwright (end-to-end testing).
-- Introduced or improved frontend engineering standards using ESLint,
-  Prettier, and Husky.
-- Do not claim quantified review, regression, coverage, CI/CD, or performance
-  improvements without additional evidence.
-- Jest, mentoring, and quantified CI/CD improvements are not currently
-  confirmed here as professional achievements and must not be added to
-  experience bullets without verification.
+- Vitest (unit testing, Karma/Jasmine → Vitest migration)
+- Playwright (E2E, visual screenshot baselines, automated `axe` accessibility testing)
+- ESLint (including ESLint 10 flat config & `angular-eslint`), Prettier, Husky, lint-staged, commitlint
+- SonarQube quality & security remediation, GitLab CI, GitHub Actions, `semantic-release`, Docker/nginx hardening
 
 ### Additional Exposure
 
-- Some exposure to .NET APIs.
-- Backend experience is currently much weaker than frontend experience.
+- Verified exposure to .NET APIs and OpenAPI/Swagger contracts.
+- Backend experience is secondary to frontend engineering specialization.
 
 ## Professional Experience
 
 ### Innosoft (previously Solutions by 42)
 
-- Role: Frontend Engineer.
+- Role: Frontend Engineer (Solo frontend owner on Tagdeer and Tahkeem; modernization & feature delivery across 12 enterprise Angular applications in 2026).
 - Period: April 2024 to present.
-- Context: Saudi digital-transformation products and custom software delivery.
-- Worked in a small team with substantial frontend ownership.
+- Context: Saudi digital-transformation products and chamber/enterprise e-services delivery.
 
-#### Tagdeer
-
-- Saudi employee-benefits platform.
-- Serves approximately 150,000 users daily.
-- Built major parts of the Angular frontend from scratch.
-- Delivered onboarding, dashboards, offers, routing, and reusable components.
-- Integrated REST APIs.
-- Implemented responsive Arabic/English interfaces and RTL/LTR behavior.
-- Integrated Google Maps and location-based filtering.
-- Do not describe the entire frontend as solely owned or built unless further
-  evidence confirms that wording.
-- Do not translate the daily-user figure into DAU, MAU, traffic, or another
-  analytics definition.
+#### Tagdeer (Taqdeer)
+- Saudi employee-benefits platform serving approximately 150,000 users daily.
+- Solo frontend developer: built the Angular frontend from scratch covering onboarding, dashboards, offers, reports dashboard, family members (NgRx), routing, reusable components, REST APIs, Google Maps location discovery, and responsive Arabic/English RTL/LTR delivery.
+- Upgraded Angular 17 → 20 with CI and code-quality standards gates.
+- Do not translate the daily-user figure into DAU, MAU, or traffic.
 
 #### Tahkeem
+- Complex Saudi arbitration workflow platform.
+- Solo frontend developer: designed and maintained NgRx stores, selectors, and effects across 5+ business modules supporting multi-step asynchronous workflows.
+- Integrated HyperPay payments (`ngx-hyperpay`) with callback verification resolver and payment retry.
+- Upgraded Angular 18 → 21 with Sass modules, Node 22, Playwright E2E setup, and SonarQube CI.
 
-- Complex arbitration and workflow product.
-- Designed and maintained NgRx stores, selectors, and effects across 5+
-  business modules.
-- The product contains complex asynchronous and multi-step workflows.
-- Do not claim "zero state corruption in production"; no supporting evidence
-  is currently recorded in this repository.
+#### Enterprise Angular Modernization, Performance & Quality Program (2026 Git-Verified)
+- Delivered across 12 Saudi enterprise/chamber web applications (967 authored commits across 166 tasks in 2026).
+- Executed **24 major Angular version upgrades across 6 existing production applications** (from Angular 14/17/18/21 up to Angular 20/21/22, plus a new Angular 22 API platform frontend scaffold).
+- Migrated legacy NgModule/Zone.js applications to Standalone Components, Signals, `inject()`, functional guards/interceptors, `OnPush`, and Zoneless Change Detection (removing `zone.js` and `moment.js` in favor of `date-fns`).
+- Reduced compressed initial bundle downloads:
+  - Admin e-services portal: **1.91 MB → 265 KB** (86% reduction)
+  - Users e-services portal: **1.01 MB → 210 KB** (79% reduction)
+  - Business Incubator portal: **711 KB → 401 KB** (44% reduction)
+- Built live Arabic/English bilingual interfaces with **2,167** and **2,169** translation keys respectively without page reload.
+- Migrated unit testing from Karma/Jasmine to **Vitest** (**724 passing tests** at 60.2% coverage on Admin portal; **702+ passing tests** at 69.9% coverage on Users portal) and built **Playwright** E2E, visual regression, and automated `axe` WCAG AA suites (**142 E2E tests** on Admin; **108 checks** on Users, bringing axe checks from 32/34 failing to **34/34 passing**).
+- Generated typed API DTOs from OpenAPI/Swagger, reduced `any` usages from **1,267 → 131** on the Admin portal, resolved SonarQube bugs/security hotspots, hardened non-root nginx containers, and integrated **OpenTelemetry/SigNoz tracing across 8 applications** and **Umami analytics across 7 applications**.
 
 ### Modeso
 
-- Official role: Full-Stack Software Engineer.
+- Official role: Full-Stack Software Engineer — Frontend Focus.
 - Period: August 2023 to April 2024.
-- Context: Swiss software agency delivering web and mobile products.
-- Resume wording may clarify the role as "Full-Stack Software Engineer —
-  Frontend Focus."
-- Delivered responsive Angular flows and reusable UI components.
-- Implemented RxJS-driven data flows.
-- Integrated frontend features with REST APIs, including loading, empty, and
-  error states.
-- Diagnosed and resolved complex RxJS race conditions that caused intermittent
-  data loss in production.
-- No quantitative impact metric is currently verified for this work.
+- Context: Hybrid, Swiss software agency delivering web and mobile products.
+- Delivered responsive Angular flows and reusable UI components across multiple client products.
+- Implemented RxJS-driven data flows and REST API integrations with loading, empty, and error states.
+- Diagnosed and resolved complex RxJS race conditions causing intermittent data loss in production.
 
 ### Integrated Solutions for Ports (ISFP)
 
 - Role: Front End Engineer.
 - Period: January 2023 to July 2023.
-- Context: Transport automation and government port digitalization in Egypt.
-- Delivered production workflow screens and reusable frontend components.
-- Integrated frontend workflows with backend services.
-- Supported validation and test execution for critical flows before release in
-  system-test environments.
-- No user, port, workflow, release, or module count is currently verified.
+- Context: On-site, transport automation and government port digitalization in Egypt.
+- Delivered production Angular workflow screens and reusable frontend components.
+- Integrated frontend workflows with backend services and supported validation and test execution in system-test environments ahead of releases.
 
 ## Public Work
 
 ### ngx-hyperpay
 
-- Public Angular library for HyperPay COPYandPAY integration.
-- Published on npm and maintained in a public GitHub repository.
-- Supports modern standalone and zoneless Angular (v21/v22) with typed input
-  configuration and callback handling for `resourcePath` and `id`.
-- Implements PCI DSS 4.0 script integrity and `CSP_NONCE` support, and
-  documents backend-first handling for sensitive checkout creation and payment
-  verification.
-- The public repository contains GitHub Actions CI workflows, automated
-  `semantic-release` configuration, npm provenance, and unit-test
-  infrastructure.
+- Public Angular library for HyperPay COPYandPAY integration published on npm and GitHub.
+- Supports modern standalone and zoneless Angular (v21/v22) with typed inputs and callback handling for `resourcePath` and `id`.
+- Implements PCI DSS 4.0 script integrity and `CSP_NONCE` support, documenting backend-first security boundaries.
+- Maintained with GitHub Actions CI across Angular 21 & 22, automated `semantic-release`, npm provenance, and unit-test infrastructure.
 - Do not claim adoption, download, user, revenue, or business-impact metrics.
 
 ### Portfolio
 
-- This portfolio is implemented with React, TypeScript, Vite, Tailwind CSS,
-  and React Router.
-- It demonstrates public project-level React work, not professional React
-  specialization.
+- Implemented with React, TypeScript, Vite, Tailwind CSS, and React Router.
 
 ## Education
 
 - BSc Computer Science, University of Northampton, Class A with Honours.
-- BSc Computer Science, Arab Academy for Science, Technology & Maritime
-  Transport, GPA 3.54 / 4, Honours.
-- The relationship between the two degrees is not verified as a dual award.
-- Graduation dates are not currently verified.
-- Do not merge the entries or add dates without confirmation.
-
-## Unsupported or Future-Only Claims
-
-Do not present the following as current professional expertise or credentials:
-
-- Java or Spring Boot
-- Senior full-stack or senior backend ownership
-- Node.js or NestJS backend expertise
-- Advanced PostgreSQL
-- Redis or queues
-- AWS architecture
-- Terraform
-- Docker or Kubernetes production expertise
-- Go
-- Web3, viem, or wagmi
-- Solidity
-- Rust or Solana
-- Any unearned certification
-- "10+ shipped projects"
-- "zero state corruption in production"
-- Backend or cloud self-ratings
-
-Separate businesses and conceptual projects are out of scope and must not be
-presented as evidence unless an implemented public repository is explicitly
-brought into scope.
+- BSc Computer Science, Arab Academy for Science, Technology & Maritime Transport, GPA 3.54 / 4, Honours.
+- Do not merge the entries or add unverified graduation dates.
 
 ## Verified Metrics
 
-Only these quantitative claims are currently approved:
+Only these quantitative claims are approved:
 
 - 4+ years of professional experience.
-- Approximately 150,000 Tagdeer users daily.
-- NgRx stores, selectors, and effects across 5+ Tahkeem business modules.
-
-Any additional metric must be verified and added to this file before it is
-published in the resume or portfolio.
+- Approximately 150,000 Tagdeer users daily (solo frontend developer).
+- 5+ Tahkeem NgRx business modules (solo frontend developer).
+- 24 major Angular version upgrades across 6 existing production applications (plus 1 new Angular 22 scaffold) across 12 enterprise apps in 2026.
+- Compressed initial bundle reductions: 1.91 MB → 265 KB (86%), 1.01 MB → 210 KB (79%), 711 KB → 401 KB (44%).
+- Live bilingual Arabic/English interfaces with 2,167 and 2,169 translation keys.
+- Vitest unit tests: 724 passing (60.2% coverage) and 702+ passing (69.9% coverage); Playwright E2E: 142 and 108 checks; WCAG AA axe checks: 34/34 passing.
+- TypeScript strictness: `any` reduced from 1,267 to 131 on the Admin portal.
+- Observability & analytics: OpenTelemetry/SigNoz across 8 applications; Umami analytics across 7 applications.
