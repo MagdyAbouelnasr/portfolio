@@ -32,6 +32,7 @@ export type PortfolioProject = {
 
 export type ExperienceEntry = {
   company: string
+  companyUrl: string
   period: string
   role: string
   workMode: string
@@ -248,6 +249,7 @@ export const portfolioData: PortfolioData = {
   experience: [
     {
       company: 'INNOSOFT (previously Solutions by 42)',
+      companyUrl: 'https://is.sa',
       period: 'Apr 2024 – Present',
       role: 'Frontend Engineer',
       workMode: 'Remote · Saudi Arabia',
@@ -263,6 +265,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       company: 'MODESO',
+      companyUrl: 'https://modeso.ch',
       period: 'Aug 2023 – Apr 2024',
       role: 'Full-Stack Software Engineer — Frontend Focus',
       workMode: 'Hybrid · Swiss Agency',
@@ -276,6 +279,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       company: 'Integrated Solutions for Ports (ISFP)',
+      companyUrl: 'https://www.isfpegypt.com/',
       period: 'Jan 2023 – Jul 2023',
       role: 'Front End Engineer',
       workMode: 'On-site · Alexandria, Egypt',
