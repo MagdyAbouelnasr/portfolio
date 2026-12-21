@@ -34,4 +34,4 @@ npm run build
 
 ## Notes
 
-- Deployed on Vercel (`mmabouelnasr-portifolio.vercel.app`; rename to `mmabouelnasr-portfolio.vercel.app` or attach a custom domain in Vercel Project Settings → Domains when ready).
+- Deployed on Vercel at `https://mmabouelnasr-portfolio.vercel.app/`.
