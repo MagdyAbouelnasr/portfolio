@@ -25,7 +25,7 @@ function iconForType(icon?: CommonProps['icon']) {
   }
 
   if (icon === 'arrow') {
-    return <ArrowRight className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+    return <ArrowRight className="hover-nudge-icon size-4 shrink-0 transition-transform duration-150" />
   }
 
   return null
@@ -33,7 +33,7 @@ function iconForType(icon?: CommonProps['icon']) {
 
 function sharedClassName(variant: ButtonVariant, className?: string) {
   return cn(
-    'group inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors duration-200',
+    'hover-nudge group inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.985]',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--accent)]',
     variant === 'primary' &&
       'bg-[color:var(--text)] text-white hover:bg-[#262930]',

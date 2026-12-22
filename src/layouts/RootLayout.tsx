@@ -13,9 +13,9 @@ export function RootLayout() {
   const activeSection = useActiveSection(location.pathname === '/' ? sectionIds : emptySections)
 
   return (
-    <div className="min-h-screen bg-[color:var(--bg)] text-[color:var(--text)]">
+    <div className="min-h-dvh bg-[color:var(--bg)] text-[color:var(--text)]">
       <a
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-[color:var(--text)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-lg focus:bg-[color:var(--text)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
         href="#main-content"
       >
         Skip to main content

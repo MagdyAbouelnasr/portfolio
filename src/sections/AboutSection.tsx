@@ -7,7 +7,7 @@ type AboutSectionProps = {
 
 export function AboutSection({ data }: AboutSectionProps) {
   return (
-    <section className="border-b border-[color:var(--border)] px-4 py-14 sm:px-6 sm:py-18 lg:px-8" id="setup">
+    <section className="safe-px border-b border-[color:var(--border)] py-12 sm:py-16 lg:py-18" id="setup">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           description={data.about.summary}
@@ -15,11 +15,11 @@ export function AboutSection({ data }: AboutSectionProps) {
           title="Who I am, how I work, and my daily setup."
         />
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="mt-8 grid gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="grid gap-4 sm:grid-cols-2">
             {data.about.setup.map((item) => (
               <article
-                className="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-5"
+                className="min-w-0 rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4 sm:p-5"
                 key={item.category}
               >
                 <p className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
@@ -31,7 +31,7 @@ export function AboutSection({ data }: AboutSectionProps) {
             ))}
           </div>
 
-          <div className="flex flex-col justify-between gap-6 rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6">
+          <div className="flex min-w-0 flex-col justify-between gap-6 rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4 sm:p-6">
             <div>
               <p className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
                 Engineering approach
@@ -40,7 +40,7 @@ export function AboutSection({ data }: AboutSectionProps) {
                 {data.about.howIWork.map((item) => (
                   <li className="flex gap-2.5" key={item}>
                     <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[color:var(--accent)]" />
-                    <span>{item}</span>
+                    <span className="min-w-0 break-words">{item}</span>
                   </li>
                 ))}
               </ul>

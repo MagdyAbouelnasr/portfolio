@@ -8,14 +8,14 @@ type CapabilitySectionProps = {
 
 export function CapabilitySection({ groups }: CapabilitySectionProps) {
   return (
-    <section className="border-b border-[color:var(--border)] px-4 py-14 sm:px-6 sm:py-18 lg:px-8" id="capabilities">
+    <section className="safe-px border-b border-[color:var(--border)] py-12 sm:py-16 lg:py-18" id="capabilities">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           description="Core frontend technologies, reactive architecture, localization, and testing tools used in shipped work."
           eyebrow="Skills"
           title="Focused stack, zero filler."
         />
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2">
           {groups.map((group) => (
             <CapabilityCluster
               items={group.items}

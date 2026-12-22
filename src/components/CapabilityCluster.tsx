@@ -6,7 +6,7 @@ type CapabilityClusterProps = {
 
 export function CapabilityCluster({ title, summary, items }: CapabilityClusterProps) {
   return (
-    <article className="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6">
+    <article className="min-w-0 rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4 sm:p-6">
       <h3 className="text-base font-semibold text-[color:var(--text)]">{title}</h3>
       <p className="mt-2 text-sm leading-6 text-[color:var(--text-muted)]">{summary}</p>
       <div className="mt-4 flex flex-wrap gap-1.5">

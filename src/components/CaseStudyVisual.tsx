@@ -6,18 +6,20 @@ type CaseStudyVisualProps = {
 
 export function CaseStudyVisual({ project }: CaseStudyVisualProps) {
   return (
-    <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-5 sm:p-6">
-      <div className="flex items-center justify-between gap-2 border-b border-[color:var(--border)] pb-3">
+    <div className="min-w-0 rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-[color:var(--border)] pb-3">
         <p className="text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
           Architecture overview
         </p>
-        <span className="text-xs font-medium text-[color:var(--text-dim)]">{project.proofNote}</span>
+        <span className="text-xs font-medium tabular-nums text-[color:var(--text-dim)]">
+          {project.proofNote}
+        </span>
       </div>
 
       <div className="mt-4 space-y-3">
         {project.visualLayers.map((layer) => (
           <div
-            className="rounded-xl border border-[color:var(--border)] bg-[color:var(--bg)] p-4"
+            className="rounded-xl border border-[color:var(--border)] bg-[color:var(--bg)] p-3.5 sm:p-4"
             key={layer.name}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -42,7 +44,7 @@ export function CaseStudyVisual({ project }: CaseStudyVisualProps) {
 
       <dl className="mt-4 grid gap-3 border-t border-[color:var(--border)] pt-4 sm:grid-cols-3">
         {project.snapshot.map((item) => (
-          <div key={item.label}>
+          <div className="min-w-0" key={item.label}>
             <dt className="text-[0.7rem] font-semibold tracking-[0.12em] text-[color:var(--text-dim)] uppercase">
               {item.label}
             </dt>
@@ -51,7 +53,7 @@ export function CaseStudyVisual({ project }: CaseStudyVisualProps) {
         ))}
       </dl>
 
-      <p className="mt-4 border-t border-[color:var(--border)] pt-3 text-xs text-[color:var(--text-dim)]">
+      <p className="mt-4 border-t border-[color:var(--border)] pt-3 text-xs leading-5 text-[color:var(--text-dim)]">
         {project.visualNote}
       </p>
     </div>
