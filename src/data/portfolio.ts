@@ -226,7 +226,7 @@ export const portfolioData: PortfolioData = {
         'Arabic / English i18n (2,160+ keys)',
         'Live RTL / LTR Switching',
         'WCAG AA Accessibility (axe)',
-        'REST APIs & .NET API Exposure',
+        'REST APIs (Node.js, NestJS, .NET Exposure)',
         'Google Maps API',
         'HyperPay COPYandPAY',
         'PCI DSS 4.0 / CSP_NONCE',

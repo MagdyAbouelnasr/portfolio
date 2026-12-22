@@ -77,7 +77,7 @@ Do not describe the ISFP role as remote or hybrid.
 
 ### Additional Exposure
 
-- Verified exposure to .NET APIs and OpenAPI/Swagger contracts.
+- Verified exposure to Node.js, NestJS, .NET APIs, and OpenAPI/Swagger contracts.
 - Backend experience is secondary to frontend engineering specialization.
 
 ## Professional Experience
