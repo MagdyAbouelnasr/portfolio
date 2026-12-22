@@ -70,10 +70,10 @@ Do not describe the ISFP role as remote or hybrid.
 
 ### Testing, Quality & Tooling
 
-- Vitest (unit testing, Karma/Jasmine → Vitest migration)
-- Playwright (E2E, visual screenshot baselines, automated `axe` accessibility testing)
+- Testing: Vitest (Karma/Jasmine → Vitest migration), Playwright (E2E, visual baselines, automated `axe` accessibility testing), Storybook component documentation
 - ESLint (including ESLint 10 flat config & `angular-eslint`), Prettier, Husky, lint-staged, commitlint
 - SonarQube quality & security remediation, GitLab CI, GitHub Actions, `semantic-release`, Docker/nginx hardening
+- Engineering Excellence & Leadership: Nominated to INNOSOFT's Frontend Engineering Excellence group (defining company frontend standards, building shared reusable tools, sharing learning materials, and supporting/unblocking teammates).
 
 ### Additional Exposure
 
@@ -117,7 +117,9 @@ Do not describe the ISFP role as remote or hybrid.
 - Official role: Full-Stack Software Engineer — Frontend Focus.
 - Period: August 2023 to April 2024.
 - Context: Hybrid, Swiss software agency delivering web and mobile products.
-- Delivered responsive Angular flows and reusable UI components across multiple client products.
+- Delivered features across two Swiss client products (verified from project repos):
+  - **TSD** (multi-library Angular 16, NgRx, Angular Material & Storybook e-commerce/admin workspace: shop, admin, cart, products, coupons, Excel bulk upload flows, localization, and Storybook stories).
+  - **Jester** (Jester Advisory AG 360-degree employee evaluation & feedforward SaaS platform: Angular 14, NgRx, Material, i18next, plus Swagger/OpenAPI backend DTOs and bug fixes).
 - Implemented RxJS-driven data flows and REST API integrations with loading, empty, and error states.
 - Diagnosed and resolved complex RxJS race conditions causing intermittent data loss in production.
 
@@ -125,8 +127,8 @@ Do not describe the ISFP role as remote or hybrid.
 
 - Role: Front End Engineer.
 - Period: January 2023 to July 2023.
-- Context: On-site, transport automation and government port digitalization in Egypt.
-- Delivered production Angular workflow screens and reusable frontend components.
+- Context: On-site, Egypt — government judicial-system digitalization program.
+- Delivered production Angular workflow screens and reusable frontend components for a government judicial-system digitalization program.
 - Integrated frontend workflows with backend services and supported validation and test execution in system-test environments ahead of releases.
 
 ## Public Work
@@ -145,9 +147,10 @@ Do not describe the ISFP role as remote or hybrid.
 
 ## Education
 
-- BSc Computer Science, University of Northampton, Class A with Honours.
-- BSc Computer Science, Arab Academy for Science, Technology & Maritime Transport, GPA 3.54 / 4, Honours.
-- Do not merge the entries or add unverified graduation dates.
+- Dual-degree BSc (Hons) Computer Science:
+  - University of Northampton, Class A with Honours.
+  - Arab Academy for Science, Technology & Maritime Transport, GPA 3.54 / 4, Honours.
+- Graduation year omitted until explicitly added.
 
 ## Verified Metrics
 

@@ -211,6 +211,8 @@ export const portfolioData: PortfolioData = {
         'RxJS',
         'Bundle Optimization (up to 86% cut)',
         'Reusable Component Systems',
+        'Multi-Library Workspaces',
+        'Storybook',
         'OpenAPI / Swagger DTO Generation',
         'Multi-Step Async Workflows',
         'date-fns (Moment Migration)',
@@ -260,7 +262,7 @@ export const portfolioData: PortfolioData = {
         'Solo frontend developer for Tahkeem: designed NgRx stores, selectors, and effects across 5+ arbitration workflow modules, integrated HyperPay payments with callback verification and retry, and upgraded Angular 18 → 21.',
         'Executed 24 major Angular version upgrades across 6 production applications (Angular 14/17/18 → 20/21/22 & TypeScript 6), migrating legacy NgModule/Zone.js codebases to Standalone Components, Signals, inject(), OnPush, Zoneless, and date-fns.',
         'Cut compressed initial bundle downloads on enterprise chamber portals from 1.91 MB → 265 KB (86%), 1.01 MB → 210 KB (79%), and 711 KB → 401 KB (44%); built live Arabic/English RTL/LTR switching (2,160+ keys/portal) and achieved 34/34 passing WCAG AA axe checks.',
-        'Migrated unit tests from Karma to Vitest (724 & 702+ passing tests; up to 69.9% coverage), built Playwright E2E/visual suites (142 & 108 checks), generated OpenAPI DTOs (reducing any from 1,267 to 131), remediated SonarQube findings, and integrated OpenTelemetry/SigNoz tracing across 8 applications.',
+        'Nominated to the Frontend Engineering Excellence group setting company frontend standards, building shared reusable tooling, and supporting teammates; migrated Karma → Vitest (724 & 702+ passing; up to 69.9% coverage), built Playwright E2E/visual suites (142 & 108 checks), generated OpenAPI DTOs (reducing any from 1,267 to 131), fixed SonarQube findings, and integrated OpenTelemetry/SigNoz tracing across 8 applications.',
       ],
     },
     {
@@ -270,10 +272,10 @@ export const portfolioData: PortfolioData = {
       role: 'Full-Stack Software Engineer — Frontend Focus',
       workMode: 'Hybrid · Swiss Agency',
       context:
-        'Swiss agency building web and mobile products for startups and enterprises.',
+        'Swiss agency building web and mobile products for startups and enterprises (TSD & Jester).',
       highlights: [
-        'Shipped responsive Angular flows and reusable UI components across multiple concurrent Swiss client products.',
-        'Implemented RxJS-driven data flows and REST API integrations with complete loading, empty, and error states.',
+        'Delivered Angular, TypeScript, NgRx, and Storybook UI components across TSD (a multi-library Swiss e-commerce/admin workspace covering shop, cart, bulk Excel uploads, and coupons) and Jester (a 360-degree employee evaluation SaaS platform).',
+        'Built RxJS-driven data flows with resilient loading, empty, and error states, and contributed Swagger/OpenAPI backend DTOs.',
         'Root-caused and resolved complex RxJS race conditions that were causing intermittent data loss in production.',
       ],
     },
@@ -284,9 +286,9 @@ export const portfolioData: PortfolioData = {
       role: 'Front End Engineer',
       workMode: 'On-site · Alexandria, Egypt',
       context:
-        'Transport automation and business process management for Egyptian ports.',
+        'Government judicial-system digitalization program in Egypt.',
       highlights: [
-        'Delivered production Angular workflow screens and reusable frontend components for a government port-digitalization program.',
+        'Delivered production Angular workflow screens and reusable frontend components for a government judicial-system digitalization program.',
         'Integrated frontend workflows with backend services and supported validation and test execution for critical flows in system test environments ahead of releases.',
       ],
     },
@@ -587,12 +589,12 @@ export const portfolioData: PortfolioData = {
   ],
   education: [
     {
-      degree: 'BSc Computer Science',
+      degree: 'BSc (Hons) Computer Science — Dual Degree',
       institution: 'University of Northampton',
       detail: 'Class A with Honours',
     },
     {
-      degree: 'BSc Computer Science',
+      degree: 'BSc (Hons) Computer Science — Dual Degree',
       institution: 'Arab Academy for Science, Technology & Maritime Transport',
       detail: 'GPA 3.54 / 4 (Honours)',
     },
