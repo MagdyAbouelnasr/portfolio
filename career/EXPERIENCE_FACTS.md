@@ -37,9 +37,10 @@ All three professional roles were performed while based in Egypt.
 
 - Innosoft (April 2024 to present): remote. Verified ongoing remote delivery to
   a Saudi organization.
-- Modeso (August 2023 to April 2024): hybrid, based in Egypt, delivering for a
+- Modeso (August 2023 to March 2024): hybrid, based in Egypt, delivering for a
   Swiss agency.
 - ISFP (January 2023 to July 2023): on-site in Egypt.
+- Earlier Internships (September 2022 to January 2023): MEAN Stack Developer Intern at Modeso (Sep 2022 – Dec 2022) and Software Engineer Intern at Enozom Software (Dec 2022 – Jan 2023, on-site).
 
 Remote delivery may be claimed for the Innosoft role and for current
 availability. Do not describe the Modeso role as fully remote; it was hybrid.
@@ -115,7 +116,7 @@ Do not describe the ISFP role as remote or hybrid.
 ### Modeso
 
 - Official role: Full-Stack Software Engineer — Frontend Focus.
-- Period: August 2023 to April 2024.
+- Period: August 2023 to March 2024.
 - Context: Hybrid, Swiss software agency delivering web and mobile products.
 - Delivered features across two Swiss client products (verified from project repos):
   - **TSD** (multi-library Angular 16, NgRx, Angular Material & Storybook e-commerce/admin workspace: shop, admin, cart, products, coupons, Excel bulk upload flows, localization, and Storybook stories).
@@ -127,8 +128,8 @@ Do not describe the ISFP role as remote or hybrid.
 
 - Role: Front End Engineer.
 - Period: January 2023 to July 2023.
-- Context: On-site, Egypt — government judicial-system digitalization program.
-- Delivered production Angular workflow screens and reusable frontend components for a government judicial-system digitalization program.
+- Context: On-site, Egypt — Egyptian State Council judicial-system digitalization program.
+- Delivered production Angular workflow screens and reusable frontend components for the Egyptian State Council judicial-system digitalization program.
 - Integrated frontend workflows with backend services and supported validation and test execution in system-test environments ahead of releases.
 
 ## Public Work

@@ -268,7 +268,7 @@ export const portfolioData: PortfolioData = {
     {
       company: 'MODESO',
       companyUrl: 'https://modeso.ch',
-      period: 'Aug 2023 – Apr 2024',
+      period: 'Aug 2023 – Mar 2024',
       role: 'Full-Stack Software Engineer — Frontend Focus',
       workMode: 'Hybrid · Swiss Agency',
       context:
@@ -286,9 +286,9 @@ export const portfolioData: PortfolioData = {
       role: 'Front End Engineer',
       workMode: 'On-site · Alexandria, Egypt',
       context:
-        'Government judicial-system digitalization program in Egypt.',
+        'Egyptian State Council judicial-system digitalization program.',
       highlights: [
-        'Delivered production Angular workflow screens and reusable frontend components for a government judicial-system digitalization program.',
+        'Delivered production Angular workflow screens and reusable frontend components for the Egyptian State Council judicial-system digitalization program.',
         'Integrated frontend workflows with backend services and supported validation and test execution for critical flows in system test environments ahead of releases.',
       ],
     },
