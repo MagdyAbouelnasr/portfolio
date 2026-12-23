@@ -93,6 +93,15 @@ export type PortfolioData = {
   }
   capabilities: CapabilityGroup[]
   experience: ExperienceEntry[]
+  internships: {
+    period: string
+    items: Array<{
+      role: string
+      company: string
+      period: string
+      stack: string
+    }>
+  }
   projects: PortfolioProject[]
   education: Array<{
     degree: string
@@ -357,6 +366,23 @@ export const portfolioData: PortfolioData = {
       ],
     },
   ],
+  internships: {
+    period: 'Sep 2022 – Jan 2023',
+    items: [
+      {
+        role: 'MEAN Stack Developer Intern',
+        company: 'MODESO',
+        period: 'Sep – Dec 2022',
+        stack: 'Angular, Node.js, Express',
+      },
+      {
+        role: 'Software Engineer Intern',
+        company: 'Enozom Software',
+        period: 'Dec 2022 – Jan 2023',
+        stack: '.NET Web API, LINQ',
+      },
+    ],
+  },
   projects: [
     {
       slug: 'angular-modernization',

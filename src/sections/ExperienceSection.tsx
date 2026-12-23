@@ -36,6 +36,29 @@ export function ExperienceSection({ experience, education }: ExperienceSectionPr
             {experience.map((entry) => (
               <ExperienceRail entry={entry} key={entry.company} />
             ))}
+
+            <div className="grid gap-3 bg-[color:var(--bg)]/60 p-4 sm:p-6 lg:grid-cols-[240px_1fr] lg:gap-8">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold tracking-[0.12em] tabular-nums text-[color:var(--text-dim)] uppercase">
+                  {portfolioData.internships.period}
+                </p>
+                <p className="mt-1 text-sm font-semibold text-[color:var(--text)]">
+                  Earlier Internships
+                </p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {portfolioData.internships.items.map((intern) => (
+                  <div className="min-w-0" key={intern.company}>
+                    <p className="text-sm font-semibold text-[color:var(--text)]">
+                      {intern.role} · <span className="font-medium text-[color:var(--text-muted)]">{intern.company}</span>
+                    </p>
+                    <p className="mt-0.5 text-xs tabular-nums text-[color:var(--text-dim)]">
+                      {intern.period} · {intern.stack}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </Reveal>
 
