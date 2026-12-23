@@ -118,3 +118,58 @@ test('mobile navigation drawer opens, closes on Escape, and restores focus', asy
   await expect(dialog).toBeHidden()
   await expect(trigger).toBeFocused()
 })
+
+test('off-the-clock route stays overflow-free, accessible, and 44px-compliant across viewports', async ({ page }) => {
+  for (const vp of [
+    { width: 320, height: 568 },
+    { width: 375, height: 812 },
+    { width: 768, height: 1024 },
+    { width: 1280, height: 800 },
+  ]) {
+    await page.setViewportSize(vp)
+    await page.goto('/off-the-clock', { waitUntil: 'networkidle' })
+    await page.evaluate(() => document.fonts.ready)
+
+    const audit = await page.evaluate(() => {
+      const overflowPx = document.documentElement.scrollWidth - window.innerWidth
+      const header = document.querySelector<HTMLElement>('[data-site-header]')
+      const headerHeightPx = header ? Math.round(header.getBoundingClientRect().height) : 0
+      const brokenImages = Array.from(document.querySelectorAll('img')).filter(
+        (img) => !img.complete || img.naturalWidth === 0 || !img.getAttribute('alt')?.trim(),
+      ).length
+      const below44 = Array.from(
+        document.querySelectorAll<HTMLElement>('a, button'),
+      )
+        .filter((el) => {
+          const s = getComputedStyle(el)
+          const r = el.getBoundingClientRect()
+          return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0 && !el.classList.contains('sr-only')
+        })
+        .filter((el) => {
+          const r = el.getBoundingClientRect()
+          return r.width < 43.5 || r.height < 43.5
+        }).length
+      return { overflowPx, headerHeightPx, brokenImages, below44 }
+    })
+
+    expect(audit.overflowPx).toBeLessThanOrEqual(0)
+    expect(audit.headerHeightPx).toBeLessThanOrEqual(72)
+    expect(audit.brokenImages).toBe(0)
+    expect(audit.below44).toBe(0)
+  }
+
+  await expect(page.getByRole('link', { name: /Leave a recommendation/i }).first()).toHaveAttribute(
+    'href',
+    /linkedin\.com\/in\/mohamed-abouelnasr\/details\/recommendations/,
+  )
+})
+
+test('typewriter hero name respects prefers-reduced-motion and preserves accessible heading', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/', { waitUntil: 'networkidle' })
+
+  const heading = page.getByRole('heading', { level: 1, name: 'Mohamed Abouelnasr' })
+  await expect(heading).toBeVisible()
+  await expect(heading).toContainText('Mohamed Abouelnasr')
+})

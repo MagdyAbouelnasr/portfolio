@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail, MapPin } from 'lucide-react'
 import { ButtonAnchor } from '@/components/Button'
+import { TypewriterName } from '@/components/TypewriterName'
 import type { PortfolioData } from '@/data/portfolio'
 
 type HeroSectionProps = {
@@ -14,14 +15,24 @@ export function HeroSection({ data }: HeroSectionProps) {
     >
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12">
         <div className="min-w-0">
-          <div className="inline-flex max-w-full items-start gap-2 rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] px-3 py-1.5 text-xs leading-snug font-medium text-[color:var(--text-muted)] sm:items-center sm:rounded-full">
-            <span className="mt-1 size-2 shrink-0 rounded-full bg-[color:var(--accent)] sm:mt-0" />
-            <span>{data.hero.availability}</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <img
+              alt="Mohamed Abouelnasr"
+              className="size-11 shrink-0 rounded-full border border-[color:var(--border-strong)] object-cover object-top shadow-xs"
+              height={44}
+              src={data.hero.portraitImage}
+              width={44}
+            />
+            <div className="inline-flex max-w-full items-start gap-2 rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] px-3 py-1.5 text-xs leading-snug font-medium text-[color:var(--text-muted)] sm:items-center sm:rounded-full">
+              <span className="mt-1 size-2 shrink-0 rounded-full bg-[color:var(--accent)] sm:mt-0" />
+              <span>{data.hero.availability}</span>
+            </div>
           </div>
 
-          <h1 className="mt-4 text-[clamp(2rem,7.2vw,3.5rem)] leading-[1.06] font-bold tracking-tight text-[color:var(--text)] sm:mt-5">
-            {data.hero.name}
-          </h1>
+          <TypewriterName
+            className="mt-4 text-[clamp(2rem,7.2vw,3.5rem)] leading-[1.06] font-bold tracking-tight text-[color:var(--text)] sm:mt-5"
+            text={data.hero.name}
+          />
 
           <p className="mt-2.5 text-base leading-snug font-medium text-[color:var(--accent)] sm:mt-3 sm:text-xl">
             {data.hero.role}

@@ -13,6 +13,8 @@ type SiteHeaderProps = {
 export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderProps) {
   const location = useLocation()
   const isProjectPage = location.pathname.startsWith('/projects/')
+  const isOffTheClockPage = location.pathname === '/off-the-clock'
+  const isSubPage = isProjectPage || isOffTheClockPage
   const [menuOpen, setMenuOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -74,7 +76,7 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
           <span className="grid size-8 shrink-0 place-items-center rounded-md bg-[color:var(--text)] text-xs font-semibold tracking-wider text-white">
             MA
           </span>
-          {isProjectPage ? (
+          {isSubPage ? (
             <span className="hidden truncate text-sm font-semibold tracking-tight sm:inline">
               Mohamed Abouelnasr
             </span>
@@ -90,23 +92,23 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
           )}
         </Link>
 
-        {isProjectPage ? (
+        {isSubPage ? (
           <Link
             className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[color:var(--border-strong)] bg-[color:var(--surface)] px-3 py-2 text-xs font-medium text-[color:var(--text)] transition-colors hover:border-[color:var(--text)] sm:px-3.5 sm:text-sm"
-            to="/#work"
+            to={isProjectPage ? '/#work' : '/'}
           >
             <MoveLeft className="size-3.5 shrink-0" />
-            <span className="hidden sm:inline">Back to work</span>
-            <span className="sm:hidden">Work</span>
+            <span className="hidden sm:inline">{isProjectPage ? 'Back to work' : 'Back to portfolio'}</span>
+            <span className="sm:hidden">{isProjectPage ? 'Work' : 'Home'}</span>
           </Link>
         ) : (
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 lg:flex">
             {navItems.map((item) => (
               <a
                 key={item.id}
                 aria-current={activeSection === item.id ? 'location' : undefined}
                 className={cn(
-                  'inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors',
+                  'inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2.5 text-sm font-medium transition-colors',
                   activeSection === item.id
                     ? 'bg-[color:var(--surface-muted)] text-[color:var(--text)]'
                     : 'text-[color:var(--text-muted)] hover:text-[color:var(--text)]',
@@ -116,6 +118,12 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
                 {item.label}
               </a>
             ))}
+            <Link
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2.5 text-sm font-medium text-[color:var(--text-muted)] transition-colors hover:text-[color:var(--accent)]"
+              to="/off-the-clock"
+            >
+              Off the clock
+            </Link>
           </nav>
         )}
 
@@ -133,14 +141,14 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
             aria-label="Email Mohamed Abouelnasr"
             className={cn(
               'grid size-11 shrink-0 place-items-center rounded-lg bg-[color:var(--text)] text-white transition-colors hover:bg-[color:var(--accent)]',
-              !isProjectPage && 'hidden sm:grid',
+              !isSubPage && 'hidden sm:grid',
             )}
             href={`mailto:${portfolioData.contact.email}?subject=Senior%20Frontend%20Engineer%20Opportunity`}
           >
             <Mail className="size-4" />
           </a>
 
-          {!isProjectPage ? (
+          {!isSubPage ? (
             <button
               ref={triggerRef}
               aria-controls="mobile-nav-drawer"
@@ -156,17 +164,17 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
         </div>
       </div>
 
-      {!isProjectPage && menuOpen ? (
+      {!isSubPage && menuOpen ? (
         <div className="lg:hidden" id="mobile-nav-drawer">
           <div
             aria-hidden="true"
-            className="fixed inset-x-0 top-15 bottom-0 z-40 bg-[color:var(--text)]/30 backdrop-blur-[2px] sm:top-16"
+            className="motion-backdrop fixed inset-x-0 top-15 bottom-0 z-40 bg-[color:var(--text)]/30 backdrop-blur-[2px] sm:top-16"
             onClick={() => closeMenu(true)}
           />
           <div
             aria-label="Mobile navigation"
             aria-modal="true"
-            className="safe-px fixed inset-x-0 top-15 z-50 max-h-[calc(100dvh-3.75rem)] overflow-y-auto border-b border-[color:var(--border-strong)] bg-[color:var(--bg)] py-4 shadow-lg sm:top-16 sm:max-h-[calc(100dvh-4rem)]"
+            className="motion-drawer safe-px fixed inset-x-0 top-15 z-50 max-h-[calc(100dvh-3.75rem)] overflow-y-auto border-b border-[color:var(--border-strong)] bg-[color:var(--bg)] py-4 shadow-lg sm:top-16 sm:max-h-[calc(100dvh-4rem)]"
             role="dialog"
           >
             <div className="mx-auto max-w-6xl">
@@ -206,6 +214,14 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
                     ) : null}
                   </a>
                 ))}
+                <Link
+                  className="flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium text-[color:var(--accent)] transition-colors hover:bg-[color:var(--accent-soft)]"
+                  onClick={() => closeMenu(false)}
+                  to="/off-the-clock"
+                >
+                  <span>Off the clock</span>
+                  <span className="text-xs font-normal text-[color:var(--text-dim)]">Hobbies &amp; side craft</span>
+                </Link>
               </nav>
 
               <div className="mt-4 grid grid-cols-1 gap-2 border-t border-[color:var(--border)] pt-4 min-[380px]:grid-cols-2">

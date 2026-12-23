@@ -42,5 +42,5 @@
 
 ## Approved Interaction Patterns & Exceptions
 
-- **Approved:** Single-row sticky header with accessible slide-down navigation drawer below `1024px`; subtle `150ms` hover/press transitions gated behind `@media (hover: hover) and (pointer: fine)`.
-- **Disallowed:** Background particle/mesh animations, dark-mode neon gradients, decorative badges, unverified metrics, or altering verified career facts from `career/EXPERIENCE_FACTS.md`.
+- **Approved:** Single-row sticky header with animated slide-down navigation drawer below `1024px`; CLS-zero one-shot typewriter hero name with instant `prefers-reduced-motion` fallback; subtle `260ms` `IntersectionObserver` scroll reveals (`transform`/`opacity` only, never blocking Hero LCP); blurred icon crossfade on `Copy email` (`140ms`); pointer-gated card elevation (`@media (hover: hover) and (pointer: fine)`).
+- **Disallowed:** Background particle/mesh animations, infinite blinking loops, dark-mode neon gradients, decorative badges, unverified metrics, or altering verified career facts from `career/EXPERIENCE_FACTS.md`.

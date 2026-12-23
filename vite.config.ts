@@ -32,6 +32,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'index.html'),
+        offTheClock: path.resolve(__dirname, 'off-the-clock/index.html'),
         modernization: path.resolve(__dirname, 'projects/angular-modernization/index.html'),
         commerce: path.resolve(__dirname, 'projects/commerce-platform/index.html'),
         workflow: path.resolve(__dirname, 'projects/workflow-operations-platform/index.html'),

@@ -57,6 +57,14 @@ function withBase(path: string) {
   return `${base}${path.replace(/^\//, '')}`
 }
 
+export type OffTheClockItem = {
+  id: string
+  category: string
+  title: string
+  summary: string
+  details: string[]
+}
+
 export type PortfolioData = {
   hero: {
     name: string
@@ -66,7 +74,15 @@ export type PortfolioData = {
     valueStatement: string
     summary: string
     deskImage: string
+    portraitImage: string
     signals: Array<{ label: string; value: string }>
+  }
+  offTheClock: {
+    eyebrow: string
+    title: string
+    intro: string
+    closingNote: string
+    items: OffTheClockItem[]
   }
   about: {
     summary: string
@@ -90,6 +106,7 @@ export type PortfolioData = {
     email: string
     phone: string
     linkedin: string
+    recommendationUrl: string
     github: string
     invitation: string
     preferences: string[]
@@ -115,6 +132,7 @@ export const portfolioData: PortfolioData = {
     summary:
       '4+ years delivering frontend architecture for teams in Saudi Arabia, Switzerland, and Egypt. Solo frontend owner on Tagdeer and Tahkeem, and executed 24 major Angular upgrades across 6 production applications with up to 86% bundle reductions.',
     deskImage: withBase('/desk-setup-3d.jpg'),
+    portraitImage: withBase('/mohamed-portrait.jpg'),
     signals: [
       {
         label: 'Experience',
@@ -131,6 +149,52 @@ export const portfolioData: PortfolioData = {
       {
         label: 'Peak bundle cut',
         value: '1.91 MB → 265 KB',
+      },
+    ],
+  },
+  offTheClock: {
+    eyebrow: 'Off the clock',
+    title: 'Music, creative experiments, and building outside the sprint.',
+    intro:
+      'Away from production Angular upgrades and enterprise sprints, I spend my time learning instruments, experimenting with AI and video editing, and tinkering with small tools and visual ideas.',
+    closingNote:
+      'Trying different mediums keeps engineering fresh — music trains patience and phrasing, video editing sharpens pacing and hierarchy, and side tinkering lets me explore new stacks without pressure.',
+    items: [
+      {
+        id: 'music',
+        category: 'Music & Instruments',
+        title: 'Classical guitar & playing instruments',
+        summary:
+          'Studying classical guitar and picking up instruments to unplug, slow down, and work on something tactile.',
+        details: [
+          'Classical guitar practice — fingerstyle technique, dynamics, and learning pieces bar by bar.',
+          'Exploring other instruments and musical arrangements for fun and ear training.',
+          'Deep listening across genres while sketching or resetting after long coding sessions.',
+        ],
+      },
+      {
+        id: 'ai-video',
+        category: 'Creative Tech',
+        title: 'Dabbling with AI & video editing',
+        summary:
+          'Testing new AI workflows, cutting video edits, and trying out different creative tools whenever curiosity hits.',
+        details: [
+          'Experimenting with AI coding agents, custom skills, and structured verification workflows.',
+          'Video editing — pacing, cuts, audio balance, and clean visual storytelling.',
+          'Hands-on exploration of emerging tools to separate genuine utility from hype.',
+        ],
+      },
+      {
+        id: 'side-craft',
+        category: 'Side Experiments',
+        title: '3D desk craft, UI systems & small tools',
+        summary:
+          'Building side prototypes, personal developer tooling, and visual design experiments just to learn how everything connects.',
+        details: [
+          'Authoring open personal AI skills and design engineering systems (MagdyAbouelnasr/ai-skills).',
+          'Tinkering with 3D workspace aesthetics, Blender-inspired renders, and clean interface motion.',
+          'Exploring full-stack setups, edge deployments, and integrations end to end on personal experiments.',
+        ],
       },
     ],
   },
@@ -606,6 +670,7 @@ export const portfolioData: PortfolioData = {
     email: 'mmabouelnasr@gmail.com',
     phone: '+20 100 421 5967',
     linkedin: 'https://www.linkedin.com/in/mohamed-abouelnasr/',
+    recommendationUrl: 'https://www.linkedin.com/in/mohamed-abouelnasr/details/recommendations/',
     github: 'https://github.com/MagdyAbouelnasr',
     invitation:
       'Looking for a Senior Frontend Engineer who owns Angular architecture, multi-version Angular upgrades, and bilingual delivery? I am available for worldwide remote roles (contract or full-time) with flexible Gulf (KSA/UAE), European, and US time-zone overlap, or relocation.',

@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail } from 'lucide-react'
+import { Award, Compass, Github, Linkedin, Mail } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { portfolioData } from '@/data/portfolio'
 
 export function Footer() {
@@ -12,7 +13,23 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium">
+          <Link
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 transition-colors hover:bg-[color:var(--surface-muted)] hover:text-[color:var(--text)]"
+            to="/off-the-clock"
+          >
+            <Compass className="size-3.5 shrink-0" />
+            Off the clock
+          </Link>
+          <a
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 transition-colors hover:bg-[color:var(--surface-muted)] hover:text-[color:var(--text)]"
+            href={portfolioData.contact.recommendationUrl}
+            rel="noreferrer"
+            target="_blank"
+          >
+            <Award className="size-3.5 shrink-0" />
+            Recommend
+          </a>
           <a
             className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 transition-colors hover:bg-[color:var(--surface-muted)] hover:text-[color:var(--text)]"
             href={`mailto:${portfolioData.contact.email}`}
