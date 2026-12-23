@@ -5,8 +5,6 @@ import {
   getHourMinuteInZone,
   getLiveCairoStatus,
   getOffsetMinutes,
-  MY_END_HOUR,
-  MY_START_HOUR,
   MY_TZ,
 } from '@/utils/timezone'
 
@@ -33,6 +31,7 @@ export function TimezoneOverlapCard({ compact = false }: { compact?: boolean }) 
       { id: 'gulf', label: 'Gulf (KSA/UAE)', shortLabel: 'Gulf', timeZone: 'Asia/Riyadh' },
       { id: 'eu', label: 'Europe (CET)', shortLabel: 'Europe', timeZone: 'Europe/Berlin' },
       { id: 'us', label: 'US East (ET)', shortLabel: 'US East', timeZone: 'America/New_York' },
+      { id: 'usw', label: 'US West (PT)', shortLabel: 'US West', timeZone: 'America/Los_Angeles' },
     ],
     [visitorTz],
   )
@@ -58,46 +57,36 @@ export function TimezoneOverlapCard({ compact = false }: { compact?: boolean }) 
         ? `${Number.isInteger(diffHours) ? diffHours : diffHours.toFixed(1)}h ahead of Alexandria`
         : `${Number.isInteger(Math.abs(diffHours)) ? Math.abs(diffHours) : Math.abs(diffHours).toFixed(1)}h behind Alexandria`
 
-  // Compute overlap hours between my flexible window (09:00–20:00 Cairo) and target workday (09:00–18:00 target)
+  // Flexible schedule: align directly to the team's full 8-hour workday (09:00–17:00 in their zone)
   const overlapSlots = useMemo(() => {
-    const slots: Array<{ cairoHour: number; myActive: boolean; targetActive: boolean; overlap: boolean }> = []
+    const slots: Array<{ cairoHour: number; targetHour: number; aligned: boolean }> = []
     for (let h = 0; h < 24; h++) {
       const targetH = ((h + Math.round(diffHours)) % 24 + 24) % 24
-      const myActive = h >= MY_START_HOUR && h < MY_END_HOUR
-      const targetActive = targetH >= 9 && targetH < 18
       slots.push({
         cairoHour: h,
-        myActive,
-        targetActive,
-        overlap: myActive && targetActive,
+        targetHour: targetH,
+        aligned: targetH >= 9 && targetH < 17,
       })
     }
     return slots
   }, [diffHours])
-
-  const overlapCount = overlapSlots.filter((s) => s.overlap).length
 
   return (
     <div className="rounded-xl border border-[color:var(--border)] bg-[color:var(--bg)] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.14em] text-[color:var(--accent)] uppercase">
           <Clock className="size-3.5 shrink-0" />
-          <span>Live timezone overlap</span>
+          <span>Global timezone alignment</span>
         </p>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--surface)] px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-[color:var(--text-muted)] ring-1 ring-[color:var(--border)]">
-          <span
-            className={cn(
-              'size-1.5 rounded-full',
-              cairo.isOnline ? 'bg-[color:var(--accent)]' : 'bg-[color:var(--text-dim)]',
-            )}
-          />
+          <span className="size-1.5 rounded-full bg-[color:var(--accent)]" />
           <span>{cairo.formatted} Cairo · {cairo.statusLabel}</span>
         </span>
       </div>
 
       {!compact ? (
         <div
-          aria-label="Compare timezone overlap"
+          aria-label="Compare timezone alignment"
           className="mt-3 flex flex-wrap gap-1.5"
           role="tablist"
         >
@@ -127,7 +116,7 @@ export function TimezoneOverlapCard({ compact = false }: { compact?: boolean }) 
 
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-sm">
         <span className="font-semibold tabular-nums text-[color:var(--text)]">
-          {overlapCount}h daily overlap
+          Full 8h workday overlap available
         </span>
         <span className="text-xs tabular-nums text-[color:var(--text-muted)]">
           {target.formatted} ({activePreset.shortLabel}) · {diffLabel}
@@ -135,7 +124,7 @@ export function TimezoneOverlapCard({ compact = false }: { compact?: boolean }) 
       </div>
 
       <div
-        aria-label={`24-hour schedule showing ${overlapCount} overlapping working hours`}
+        aria-label="24-hour schedule showing full 8-hour aligned shift window"
         className="mt-2.5 grid grid-cols-[repeat(24,minmax(0,1fr))] gap-0.5"
         role="img"
       >
@@ -143,15 +132,11 @@ export function TimezoneOverlapCard({ compact = false }: { compact?: boolean }) 
           <span
             className={cn(
               'h-2.5 rounded-[2px] transition-colors',
-              slot.overlap
-                ? 'bg-[color:var(--accent)]'
-                : slot.myActive
-                  ? 'bg-[color:var(--border-strong)]'
-                  : 'bg-[color:var(--surface-muted)]',
+              slot.aligned ? 'bg-[color:var(--accent)]' : 'bg-[color:var(--surface-muted)]',
               slot.cairoHour === cairo.hour && 'ring-1 ring-[color:var(--text)]',
             )}
             key={slot.cairoHour}
-            title={`${String(slot.cairoHour).padStart(2, '0')}:00 Cairo${slot.overlap ? ' (Overlap)' : ''}`}
+            title={`${String(slot.cairoHour).padStart(2, '0')}:00 Cairo · ${String(slot.targetHour).padStart(2, '0')}:00 ${activePreset.shortLabel}${slot.aligned ? ' (Full shift aligned)' : ''}`}
           />
         ))}
       </div>
@@ -159,9 +144,9 @@ export function TimezoneOverlapCard({ compact = false }: { compact?: boolean }) 
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[color:var(--text-dim)]">
         <span className="inline-flex items-center gap-1.5">
           <span className="size-2 rounded-[2px] bg-[color:var(--accent)]" />
-          Shared sync window
+          Full 9:00–17:00 {activePreset.shortLabel} shift
         </span>
-        <span className="tabular-nums">00:00 – 24:00 (Alexandria UTC+2)</span>
+        <span className="tabular-nums">Flexible global remote hours</span>
       </div>
     </div>
   )

@@ -1,6 +1,4 @@
 export const MY_TZ = 'Africa/Cairo'
-export const MY_START_HOUR = 9
-export const MY_END_HOUR = 20
 
 export function getHourMinuteInZone(
   date: Date,
@@ -39,11 +37,9 @@ export function getOffsetMinutes(date: Date, timeZone: string): number {
 
 export function getLiveCairoStatus(now: Date) {
   const cairo = getHourMinuteInZone(now, MY_TZ)
-  const isOnline = cairo.hour >= MY_START_HOUR && cairo.hour < MY_END_HOUR
   return {
     formatted: cairo.formatted,
     hour: cairo.hour,
-    isOnline,
-    statusLabel: isOnline ? 'In working hours' : 'Replies next morning',
+    statusLabel: 'Flexible global hours',
   }
 }
