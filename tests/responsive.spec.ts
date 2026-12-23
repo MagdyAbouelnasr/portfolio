@@ -203,4 +203,14 @@ test('smart Mobbin utilities work end-to-end (Cmd+K, Recruiter Brief, Work Lens,
   // 4. Work segmented filter updates visible count
   await page.getByRole('tab', { name: /Open source/i }).click()
   await expect(page.getByText('Showing 1 of 4 case studies')).toBeVisible()
+
+  // 5. Interactive desk zooms into Monitor & cycles screen tabs + mood toggle works
+  await page.getByRole('button', { name: /Zoom into Primary Monitor/i }).click()
+  await expect(page.getByText('bundle-report.txt')).toBeVisible()
+  await page.getByRole('button', { name: /Next tab/i }).click()
+  await expect(page.getByText('zoneless-migration.log')).toBeVisible()
+  await page.getByRole('button', { name: /Zoom out to full desk/i }).click()
+
+  await page.getByRole('button', { name: /Switch to After Hours evening mood/i }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-mood', 'after-hours')
 })

@@ -52,7 +52,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                 className={cn(
                   'inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3.5 text-xs font-medium transition-colors sm:text-sm',
                   active
-                    ? 'bg-[color:var(--text)] text-white'
+                    ? 'bg-[color:var(--btn-primary-bg)] text-[color:var(--btn-primary-text)]'
                     : 'border border-[color:var(--border)] bg-[color:var(--surface)] text-[color:var(--text-muted)] hover:border-[color:var(--border-strong)] hover:text-[color:var(--text)]',
                 )}
                 key={option.id}
@@ -64,7 +64,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                 <span
                   className={cn(
                     'tabular-nums text-[11px]',
-                    active ? 'text-white/75' : 'text-[color:var(--text-dim)]',
+                    active ? 'opacity-75' : 'text-[color:var(--text-dim)]',
                   )}
                 >
                   {count}

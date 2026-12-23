@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Download, Mail, Menu, MoveLeft, Search, X } from 'lucide-react'
+import { Download, Mail, Menu, Moon, MoveLeft, Search, Sun, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { usePortfolioUI } from '@/context/PortfolioUIContext'
 import { portfolioData } from '@/data/portfolio'
@@ -19,7 +19,7 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
   const [menuOpen, setMenuOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
-  const { openCommandPalette } = usePortfolioUI()
+  const { openCommandPalette, mood, toggleMood } = usePortfolioUI()
 
   useEffect(() => {
     setMenuOpen(false)
@@ -75,7 +75,7 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
           className="inline-flex min-h-11 min-w-11 items-center gap-2.5 text-[color:var(--text)] transition-colors hover:text-[color:var(--accent)]"
           to="/"
         >
-          <span className="grid size-8 shrink-0 place-items-center rounded-md bg-[color:var(--text)] text-xs font-semibold tracking-wider text-white">
+          <span className="grid size-8 shrink-0 place-items-center rounded-md bg-[color:var(--btn-primary-bg)] text-xs font-semibold tracking-wider text-[color:var(--btn-primary-text)]">
             MA
           </span>
           {isSubPage ? (
@@ -131,6 +131,21 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
+            aria-label={mood === 'after-hours' ? 'Switch to Studio daylight mood' : 'Switch to After Hours evening mood'}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[color:var(--border-strong)] bg-[color:var(--surface)] px-2.5 text-xs font-medium text-[color:var(--text-muted)] transition-colors hover:border-[color:var(--text)] hover:text-[color:var(--text)]"
+            onClick={toggleMood}
+            title={mood === 'after-hours' ? 'After Hours mood — switch to Studio' : 'Studio mood — switch to After Hours'}
+            type="button"
+          >
+            {mood === 'after-hours' ? (
+              <Sun className="size-4 shrink-0 text-[color:var(--accent)]" />
+            ) : (
+              <Moon className="size-4 shrink-0 text-[color:var(--accent)]" />
+            )}
+            <span className="hidden xl:inline">{mood === 'after-hours' ? 'After hours' : 'Studio'}</span>
+          </button>
+
+          <button
             aria-label="Open command menu (Cmd+K)"
             className="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-[color:var(--border-strong)] bg-[color:var(--surface)] px-3 text-xs font-medium text-[color:var(--text-muted)] transition-colors hover:border-[color:var(--text)] hover:text-[color:var(--text)] md:inline-flex"
             onClick={openCommandPalette}
@@ -152,7 +167,7 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
           <a
             aria-label="Email Mohamed Abouelnasr"
             className={cn(
-              'grid size-11 shrink-0 place-items-center rounded-lg bg-[color:var(--text)] text-white transition-colors hover:bg-[color:var(--accent)]',
+              'grid size-11 shrink-0 place-items-center rounded-lg bg-[color:var(--btn-primary-bg)] text-[color:var(--btn-primary-text)] transition-colors hover:bg-[color:var(--accent)]',
               !isSubPage && 'hidden sm:grid',
             )}
             href={`mailto:${portfolioData.contact.email}?subject=Senior%20Frontend%20Engineer%20Opportunity`}
@@ -214,7 +229,7 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
                     className={cn(
                       'flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium transition-colors',
                       activeSection === item.id
-                        ? 'bg-[color:var(--text)] text-white'
+                        ? 'bg-[color:var(--btn-primary-bg)] text-[color:var(--btn-primary-text)]'
                         : 'text-[color:var(--text)] hover:bg-[color:var(--surface-muted)]',
                     )}
                     href={`#${item.id}`}
@@ -222,7 +237,7 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
                   >
                     <span>{item.label}</span>
                     {activeSection === item.id ? (
-                      <span className="text-xs font-normal text-white/80">Current</span>
+                      <span className="text-xs font-normal opacity-80">Current</span>
                     ) : null}
                   </a>
                 ))}
@@ -249,7 +264,7 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
                   <span>Quick command search</span>
                 </button>
                 <a
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[color:var(--text)] px-4 text-sm font-medium text-white transition-colors hover:bg-[color:var(--accent)]"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[color:var(--btn-primary-bg)] px-4 text-sm font-medium text-[color:var(--btn-primary-text)] transition-colors hover:bg-[color:var(--accent)]"
                   href={`mailto:${portfolioData.contact.email}?subject=Senior%20Frontend%20Engineer%20Opportunity`}
                   onClick={() => closeMenu(false)}
                 >

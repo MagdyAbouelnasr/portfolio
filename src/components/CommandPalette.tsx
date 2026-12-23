@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { usePortfolioUI } from '@/context/PortfolioUIContext'
 import { navigationItems, portfolioData } from '@/data/portfolio'
 import { cn } from '@/utils/cn'
 
@@ -65,6 +66,7 @@ export function CommandPalette({ open, onClose, onOpenRecruiterBrief }: CommandP
   const inputRef = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
   const location = useLocation()
+  const { mood, toggleMood } = usePortfolioUI()
 
   const goToSection = (id: string) => {
     onClose()
@@ -90,6 +92,18 @@ export function CommandPalette({ open, onClose, onOpenRecruiterBrief }: CommandP
         run: () => {
           onClose()
           onOpenRecruiterBrief()
+        },
+      },
+      {
+        id: 'action-toggle-mood',
+        group: 'Quick actions',
+        label: mood === 'after-hours' ? 'Switch mood to Studio (Daylight)' : 'Switch mood to After Hours (Acoustic Evening)',
+        hint: mood === 'after-hours' ? 'Light studio' : 'Evening mode',
+        keywords: 'theme dark light mood studio after hours evening guitar',
+        icon: 'brief',
+        run: () => {
+          toggleMood()
+          onClose()
         },
       },
       {

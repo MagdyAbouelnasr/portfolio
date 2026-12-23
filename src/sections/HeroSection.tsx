@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Github, Linkedin, Mail, MapPin, Sparkles } from 'lucide-react'
 import { ButtonAnchor } from '@/components/Button'
+import { HeroDeskShowcase } from '@/components/HeroDeskShowcase'
 import { TypewriterName } from '@/components/TypewriterName'
 import { usePortfolioUI } from '@/context/PortfolioUIContext'
 import type { PortfolioData } from '@/data/portfolio'
@@ -128,22 +129,7 @@ export function HeroSection({ data }: HeroSectionProps) {
           </dl>
         </div>
 
-        <figure className="mx-auto w-full max-w-[440px] min-w-0 overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--studio)] [@media(orientation:landscape)_and_(max-height:500px)]:max-w-[340px] lg:mx-0 lg:max-w-none">
-          <div className="aspect-[4/3] w-full overflow-hidden bg-[color:var(--studio)] lg:aspect-square">
-            <img
-              alt="Isometric 3D Blender-style studio render of Mohamed Abouelnasr's minimalist walnut developer desk setup with external monitor, MacBook Pro, mechanical keyboard, headphones, coffee mug, and desk lamp"
-              className="h-full w-full object-cover"
-              fetchPriority="high"
-              height={1024}
-              src={data.hero.deskImage}
-              width={1024}
-            />
-          </div>
-          <figcaption className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[color:var(--border)] bg-[color:var(--surface)] px-4 py-3 text-xs text-[color:var(--text-muted)]">
-            <span className="font-medium text-[color:var(--text)]">3D Workspace Study · Remote Desk</span>
-            <span>Angular · NgRx · RxJS · Vitest · Playwright</span>
-          </figcaption>
-        </figure>
+        <HeroDeskShowcase imageSrc={data.hero.deskImage} />
       </div>
     </section>
   )

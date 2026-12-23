@@ -85,7 +85,7 @@ export function ModernizationProofWidget() {
               className={cn(
                 'inline-flex min-h-11 items-center rounded-lg px-3 text-xs font-medium transition-colors',
                 active
-                  ? 'bg-[color:var(--text)] text-white'
+                  ? 'bg-[color:var(--btn-primary-bg)] text-[color:var(--btn-primary-text)]'
                   : 'border border-[color:var(--border)] bg-[color:var(--surface)] text-[color:var(--text-muted)] hover:border-[color:var(--border-strong)] hover:text-[color:var(--text)]',
               )}
               key={item.id}
