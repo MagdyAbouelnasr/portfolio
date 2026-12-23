@@ -173,3 +173,34 @@ test('typewriter hero name respects prefers-reduced-motion and preserves accessi
   await expect(heading).toBeVisible()
   await expect(heading).toContainText('Mohamed Abouelnasr')
 })
+
+test('smart Mobbin utilities work end-to-end (Cmd+K, Recruiter Brief, Work Lens, Modernization Proof)', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/', { waitUntil: 'networkidle' })
+
+  // 1. Command Palette opens via keyboard shortcut & filters
+  await page.keyboard.press('ControlOrMeta+k')
+  const palette = page.getByRole('dialog', { name: 'Command menu' })
+  await expect(palette).toBeVisible()
+  await palette.getByRole('searchbox').fill('Tagdeer')
+  await expect(palette.getByRole('option', { name: /Tagdeer Employee Benefits/i })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(palette).toBeHidden()
+
+  // 2. Recruiter Brief drawer opens & closes on Escape
+  await page.getByRole('button', { name: /10s recruiter brief/i }).click()
+  const brief = page.getByRole('dialog', { name: 'Recruiter 10-second brief' })
+  await expect(brief).toBeVisible()
+  await expect(brief.getByText('Recruiter 10-Second Brief')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(brief).toBeHidden()
+
+  // 3. Modernization Proof Widget switches portals
+  const usersTab = page.getByRole('tab', { name: 'Users Portal' })
+  await usersTab.click()
+  await expect(page.getByText('-79% initial bundle')).toBeVisible()
+
+  // 4. Work segmented filter updates visible count
+  await page.getByRole('tab', { name: /Open source/i }).click()
+  await expect(page.getByText('Showing 1 of 4 case studies')).toBeVisible()
+})

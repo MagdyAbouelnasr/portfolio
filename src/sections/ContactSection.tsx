@@ -3,6 +3,7 @@ import { ButtonAnchor } from '@/components/Button'
 import { CopyEmailButton } from '@/components/CopyEmailButton'
 import { Reveal } from '@/components/Reveal'
 import { SectionHeading } from '@/components/SectionHeading'
+import { TimezoneOverlapCard } from '@/components/TimezoneOverlapCard'
 import type { PortfolioData } from '@/data/portfolio'
 
 type ContactSectionProps = {
@@ -56,6 +57,8 @@ export function ContactSection({ data }: ContactSectionProps) {
               </div>
 
               <div className="min-w-0 space-y-4">
+                <TimezoneOverlapCard />
+
                 <div className="grid gap-3 sm:grid-cols-2">
                   <a
                     className="card-lift flex min-h-[76px] min-w-0 flex-col justify-center rounded-xl border border-[color:var(--border)] bg-[color:var(--bg)] p-4 transition-colors hover:border-[color:var(--text)]"

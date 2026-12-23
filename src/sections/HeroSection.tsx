@@ -1,13 +1,24 @@
-import { Github, Linkedin, Mail, MapPin } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Github, Linkedin, Mail, MapPin, Sparkles } from 'lucide-react'
 import { ButtonAnchor } from '@/components/Button'
 import { TypewriterName } from '@/components/TypewriterName'
+import { usePortfolioUI } from '@/context/PortfolioUIContext'
 import type { PortfolioData } from '@/data/portfolio'
+import { getLiveCairoStatus } from '@/utils/timezone'
 
 type HeroSectionProps = {
   data: PortfolioData
 }
 
 export function HeroSection({ data }: HeroSectionProps) {
+  const { openRecruiterBrief } = usePortfolioUI()
+  const [cairoNow, setCairoNow] = useState(() => getLiveCairoStatus(new Date()))
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setCairoNow(getLiveCairoStatus(new Date())), 30_000)
+    return () => window.clearInterval(timer)
+  }, [])
+
   return (
     <section
       className="safe-px border-b border-[color:var(--border)] pt-6 pb-10 sm:pt-12 sm:pb-16 lg:pt-18 lg:pb-20"
@@ -59,12 +70,22 @@ export function HeroSection({ data }: HeroSectionProps) {
             >
               Download resume
             </ButtonAnchor>
+            <button
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[color:var(--accent)]/30 bg-[color:var(--accent-soft)]/70 px-4 py-2.5 text-sm font-medium text-[color:var(--accent)] transition-colors duration-150 hover:border-[color:var(--accent)] hover:bg-[color:var(--accent-soft)] active:scale-[0.985] min-[380px]:w-auto"
+              onClick={openRecruiterBrief}
+              type="button"
+            >
+              <Sparkles className="size-4 shrink-0" />
+              <span>10s recruiter brief</span>
+            </button>
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[color:var(--text-muted)] sm:mt-5 sm:gap-x-3">
             <span className="inline-flex min-h-11 items-center gap-1.5 pr-2">
               <MapPin className="size-4 shrink-0 text-[color:var(--accent)]" />
-              <span>{data.hero.location}</span>
+              <span className="tabular-nums">
+                {data.hero.location} · {cairoNow.formatted}
+              </span>
             </span>
             <a
               className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 transition-colors hover:bg-[color:var(--surface-muted)] hover:text-[color:var(--text)]"

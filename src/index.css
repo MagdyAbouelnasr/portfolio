@@ -157,6 +157,21 @@
   to { opacity: 1; }
 }
 
+@keyframes sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.motion-sheet {
+  animation: sheet-enter var(--duration-surface) var(--ease-sheet) both;
+}
+
 .typewriter-caret {
   display: inline-block;
   width: 2.5px;

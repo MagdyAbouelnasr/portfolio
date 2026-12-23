@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Download, Mail, Menu, MoveLeft, X } from 'lucide-react'
+import { Download, Mail, Menu, MoveLeft, Search, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
+import { usePortfolioUI } from '@/context/PortfolioUIContext'
 import { portfolioData } from '@/data/portfolio'
 import { cn } from '@/utils/cn'
 
@@ -18,6 +19,7 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
   const [menuOpen, setMenuOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const { openCommandPalette } = usePortfolioUI()
 
   useEffect(() => {
     setMenuOpen(false)
@@ -128,6 +130,16 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
         )}
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            aria-label="Open command menu (Cmd+K)"
+            className="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-[color:var(--border-strong)] bg-[color:var(--surface)] px-3 text-xs font-medium text-[color:var(--text-muted)] transition-colors hover:border-[color:var(--text)] hover:text-[color:var(--text)] md:inline-flex"
+            onClick={openCommandPalette}
+            type="button"
+          >
+            <Search className="size-3.5 shrink-0" />
+            <kbd className="font-mono text-[11px] text-[color:var(--text-dim)]">⌘K</kbd>
+          </button>
+
           <a
             className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[color:var(--border-strong)] bg-[color:var(--surface)] px-3 py-2 text-xs font-medium text-[color:var(--text)] transition-colors hover:border-[color:var(--text)] sm:px-3.5 sm:text-sm"
             download
@@ -225,6 +237,17 @@ export function SiteHeader({ navItems, activeSection, resumeUrl }: SiteHeaderPro
               </nav>
 
               <div className="mt-4 grid grid-cols-1 gap-2 border-t border-[color:var(--border)] pt-4 min-[380px]:grid-cols-2">
+                <button
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[color:var(--border-strong)] bg-[color:var(--surface)] px-4 text-sm font-medium text-[color:var(--text)] transition-colors hover:border-[color:var(--text)] min-[380px]:col-span-2"
+                  onClick={() => {
+                    closeMenu(false)
+                    openCommandPalette()
+                  }}
+                  type="button"
+                >
+                  <Search className="size-4" />
+                  <span>Quick command search</span>
+                </button>
                 <a
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[color:var(--text)] px-4 text-sm font-medium text-white transition-colors hover:bg-[color:var(--accent)]"
                   href={`mailto:${portfolioData.contact.email}?subject=Senior%20Frontend%20Engineer%20Opportunity`}
